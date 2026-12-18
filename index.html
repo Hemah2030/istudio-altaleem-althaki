@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>استوديو التعليم الذكي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: دافئ، عملي، واثق — استوديو صنعة لا كتيّب
+   IDEA: ورشة المعلم والمعلمة: رحلة المورد من الهدف إلى يد المتعلم في ست محطات
+   PICTURE: خريطة الرحلة الحية في الرئيسة + أدوات تعمل (مختبر الأمر، حقيبة الدرس)
+   COLOUR/TYPE: برقوقي عميق، مرجاني، مريمية على عاجي — Amiri للعناوين وNoto Naskh للمتن
+   LAYOUT: ترويسة باسمها، شريط محطات أفقي، مساحة عمل واسعة */
+:root{
+  --plum:#3A1D47;--plum-2:#5B3470;--plum-l:#EFE6F2;--coral:#E0623F;--coral-l:#FBE5DC;
+  --sage:#5E8C73;--sage-l:#E3EFE7;--sun:#F2B544;--sun-l:#FDF2D8;
+  --bg:#FBF7F1;--card:#FFFFFF;--line:#ECE3D6;--text:#2E2433;--muted:#6E6273;
+  --display:"Amiri","Noto Naskh Arabic",serif;--body:"Noto Naskh Arabic","Amiri",Tahoma,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--body);font-size:17px;line-height:1.85;overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.3;color:var(--plum);text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font-family:var(--body);font-size:16px;color:var(--text)}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.en{direction:ltr;unicode-bidi:isolate;font-family:Tahoma,sans-serif;font-size:.92em}
+
+/* الترويسة الشخصية */
+.top{background:var(--plum);color:#F4EAF7;position:relative;overflow:hidden}
+.top svg.bg{position:absolute;inset:0;width:100%;height:100%;opacity:.12;pointer-events:none}
+.top-in{position:relative;max-width:1200px;margin:auto;padding:18px max(4vw,16px);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.seal{width:58px;height:58px;border-radius:18px;background:var(--coral);display:grid;place-items:center;font-family:var(--display);font-size:32px;color:#fff;flex:none;transform:rotate(-6deg);box-shadow:4px 4px 0 var(--sun)}
+.who{flex:1}
+.who h1{color:#fff;font-size:clamp(24px,3.4vw,34px)}
+.who p{color:#D9C6E1;font-size:15px}
+.badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:4px 14px;font-family:Tahoma,sans-serif;font-size:15px;color:#fff;direction:ltr}
+
+nav.st{position:sticky;top:0;z-index:20;background:rgba(251,247,241,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.st ul{list-style:none;margin:0 auto;max-width:1200px;padding:8px max(4vw,16px);display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+nav.st li{flex:none}
+nav.st a{display:flex;align-items:center;gap:6px;white-space:nowrap;text-decoration:none;color:var(--plum);padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px;border:1px solid transparent}
+nav.st a i{flex:none;font-style:normal;min-width:22px;padding:0 4px;width:auto;height:22px;border-radius:50%;background:var(--plum-l);display:grid;place-items:center;font-size:12px}
+nav.st a:hover{border-color:var(--line);background:#fff}
+nav.st a.on{background:var(--plum);color:#fff}
+nav.st a.on i{background:var(--coral);color:#fff}
+
+main{max-width:1200px;margin:auto;padding:28px max(4vw,16px) 50px}
+section.v{display:none;flex-direction:column;gap:22px;animation:in .35s ease}
+section.v.on{display:flex}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.vh{display:flex;flex-direction:column;gap:4px;border-bottom:2px dashed var(--line);padding-bottom:14px}
+.vh .k{color:var(--coral);font-weight:700;font-size:15px}
+.vh h2{font-size:clamp(28px,4vw,40px)}
+.vh p{color:var(--muted);max-width:72ch}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:22px}
+.tag{display:inline-block;width:fit-content;font-size:13px;font-weight:700;padding:1px 11px;border-radius:99px;background:var(--plum-l);color:var(--plum-2)}
+.tag.c{background:var(--coral-l);color:#A63E20}.tag.s{background:var(--sage-l);color:#2F5E45}.tag.y{background:var(--sun-l);color:#8A5D05}
+.muted{color:var(--muted);font-size:15px}
+.btn{border:1px solid var(--plum);background:var(--plum);color:#fff;border-radius:12px;padding:7px 18px;font-weight:700;width:fit-content;min-height:40px}
+.btn.c{background:var(--coral);border-color:var(--coral)}
+.btn.g{background:transparent;color:var(--plum)}
+.btn:hover{filter:brightness(1.08)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip{border:1px solid var(--plum-2);background:#fff;color:var(--plum);border-radius:999px;padding:4px 14px;font-size:15px;min-height:36px}
+.chip.on{background:var(--plum);color:#fff}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-weight:700;color:var(--plum);font-size:15px}
+input[type=text],input[type=search],select,textarea{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fff;width:100%}
+textarea{min-height:70px;resize:vertical}
+.out{background:var(--plum);color:#F6EEF8;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.out h3,.out h4{color:#fff}
+.out pre{white-space:pre-wrap;font-family:var(--body);margin:0;font-size:16px;line-height:1.95}
+.warn{background:var(--coral-l);color:#8E3418;border-radius:10px;padding:8px 12px;font-size:15px;font-weight:700}
+.toast{position:fixed;bottom:22px;left:22px;background:var(--plum);color:#fff;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:60}
+.toast.on{opacity:1}
+
+/* الرئيسة */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.hero-t{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:14px;justify-content:center}
+.hero-t h2{font-size:clamp(30px,4.4vw,48px);line-height:1.2}
+.hero-t h2 em{font-style:normal;color:var(--coral)}
+.hero-t .lead{font-size:19px;color:var(--muted)}
+.journey{background:var(--plum);border-radius:24px;padding:22px;position:relative;overflow:hidden;min-height:360px}
+.journey svg{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;text-decoration:none;transform:translate(50%,-50%);width:118px;text-align:center}
+.stop b{width:58px;height:58px;border-radius:50%;background:#fff;color:var(--plum);display:grid;place-items:center;font-family:var(--display);font-size:26px;box-shadow:0 0 0 6px rgba(255,255,255,.14);transition:transform .2s}
+.stop:hover b{transform:scale(1.1);background:var(--sun)}
+.stop span{color:#fff;font-weight:700;font-size:15px;line-height:1.4}
+.stop small{color:#D8C4E0;font-size:13px;line-height:1.4}
+.idea{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;background:var(--sun-l);border:1px solid #F1DDA8;border-radius:18px;padding:14px 18px}
+.idea .bulb{width:46px;height:46px;border-radius:14px;background:var(--sun);display:grid;place-items:center;font-family:var(--display);font-size:24px;color:var(--plum)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.num{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+.num b{display:block;font-family:var(--display);font-size:34px;color:var(--coral);line-height:1.2}
+.num span{font-size:14px;color:var(--muted)}
+
+/* أفهم */
+.duel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.duel>div{padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.duel .ai{background:var(--plum-l)}.duel .me{background:var(--sage-l)}
+.duel ul{margin:0;padding-right:20px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.paper{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;min-height:110px}
+.paper.raw{border-style:dashed}
+.arrow{font-family:var(--display);font-size:30px;color:var(--coral)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.five .card{align-items:flex-start}
+.five .n{font-family:var(--display);font-size:30px;color:var(--coral);line-height:1}
+.ladder{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-radius:18px;overflow:hidden}
+.ladder>div{padding:18px;display:flex;flex-direction:column;gap:4px}
+.ladder>div:nth-child(1){background:var(--sage-l)}.ladder>div:nth-child(2){background:var(--sun-l)}.ladder>div:nth-child(3){background:var(--coral-l)}
+
+/* أصمّم */
+.build{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.sticky{position:sticky;top:70px}
+.lab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.ring{display:flex;align-items:center;gap:16px}
+.ring svg{width:110px;height:110px;flex:none}
+.checks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.checks span{font-size:15px;padding:4px 10px;border-radius:10px;background:#F4EFEA;color:var(--muted)}
+.checks span.ok{background:var(--sage-l);color:#2F5E45;font-weight:700}
+.flip{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.weak,.strong{border-radius:14px;padding:14px}
+.weak{background:var(--coral-l)}.strong{background:var(--sage-l)}
+.follow{display:flex;flex-wrap:wrap;gap:8px}
+.follow button{background:#fff;border:1px dashed var(--plum-2);border-radius:12px;padding:6px 12px;font-size:15px;color:var(--plum)}
+
+/* حقيبة الدرس */
+.kit{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:18px;align-items:start}
+.pack{display:flex;flex-direction:column;gap:12px}
+.pk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;border-right:6px solid var(--plum-2)}
+.pk:nth-child(2){border-right-color:var(--coral)}.pk:nth-child(3){border-right-color:var(--sage)}.pk:nth-child(4){border-right-color:var(--sun)}.pk:nth-child(5){border-right-color:var(--plum)}
+.pk-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pk pre{white-space:pre-wrap;font-family:var(--body);margin:0;font-size:16px}
+
+/* المكتبة */
+.libbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.libbar input{max-width:380px}
+.pc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.pc-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.star{background:none;border:none;font-size:22px;color:#CDBFD3;line-height:1;padding:4px;min-width:36px;min-height:36px}
+.star.on{color:var(--sun)}
+.pc .acts{display:flex;gap:8px;margin-top:auto}
+
+/* أكيّف */
+.need{text-align:right;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.need.on{background:var(--plum-l);border-color:var(--plum-2);box-shadow:inset 0 0 0 2px var(--plum-2)}
+.need h4{font-size:20px}
+.adapt{animation:in .3s ease;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:start}
+.adapt ul{margin:0;padding-right:20px}
+
+/* الأدوات */
+.compass{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px;align-items:start}
+.want{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.want button{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:right;font-weight:700;color:var(--plum);min-height:56px}
+.want button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+
+/* أراجع */
+.gate{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:18px;align-items:start}
+.gate fieldset{border:1px solid var(--line);border-radius:14px;padding:8px 16px 12px;background:#fff;margin:0 0 10px}
+.gate legend{font-family:var(--display);font-size:19px;color:var(--plum);padding:0 6px}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--sage);flex:none;margin-top:4px}
+.door{border-radius:20px;padding:22px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;background:#F4EFEA;transition:background .3s}
+.door.open{background:var(--sage)}
+.door.open h3,.door.open p{color:#fff}
+.door svg{width:90px;height:110px}
+.rules{counter-reset:r}
+
+/* عيادة */
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:2px 18px}
+details summary{cursor:pointer;font-family:var(--display);font-size:20px;color:var(--plum);padding:10px 0}
+details[open]{padding-bottom:14px}
+
+/* أنمو */
+.weeks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.wk{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.wk.done{background:var(--sage-l);border-color:var(--sage)}
+.wk .w{font-family:var(--display);font-size:15px;color:var(--coral);font-weight:700}
+.bar{height:12px;background:#EFE7DD;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--sage),var(--plum-2));width:0;transition:width .4s}
+.meter{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr) 70px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.meter input{width:100%;accent-color:var(--plum-2)}
+.delta{font-weight:700;text-align:center;border-radius:10px;padding:2px 6px}
+.up{background:var(--sage-l);color:#2F5E45}.down{background:var(--coral-l);color:#8E3418}.flat{background:#F2EEE9;color:var(--muted)}
+
+/* قاموس */
+.term{perspective:900px;height:160px;background:none;border:none;padding:0}
+.term .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.term.on .in{transform:rotateY(180deg)}
+.term .f,.term .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:4px;text-align:right}
+.term .f{background:#fff;border:1px solid var(--line)}
+.term .f h4{font-size:23px}
+.term .b{background:var(--plum);color:#F3E9F6;transform:rotateY(180deg);font-size:15.5px;line-height:1.8}
+
+footer{background:var(--plum);color:#D9C6E1;text-align:center;padding:26px 16px}
+footer b{display:block;color:#fff;font-family:var(--display);font-size:21px}
+
+@media (max-width:980px){
+  .hero,.build,.lab,.kit,.adapt,.compass,.gate{grid-template-columns:minmax(0,1fr)}
+  .five{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g4,.weeks,.want{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sticky{position:static}
+}
+@media (max-width:640px){
+  .g2,.g3,.g4,.duel,.flip,.ladder,.weeks,.nums,.checks,.want{grid-template-columns:minmax(0,1fr)}
+  .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .five{grid-template-columns:minmax(0,1fr)}
+  .demo{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(-90deg);justify-self:center}
+  .journey{min-height:700px}
+  .who{flex-basis:calc(100% - 80px)}
+  .meter{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 60px}.meter .lb{grid-column:1/-1}
+  .idea{grid-template-columns:auto 1fr}.idea .btn{grid-column:1/-1}
+}
+
+/* الاستراتيجيات */
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.filters .card{gap:10px}
+.filters h4{font-size:18px}
+.sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:right;display:flex;flex-direction:column;gap:6px;position:relative}
+.sc.on{background:var(--plum-l);border-color:var(--plum-2);box-shadow:inset 0 0 0 2px var(--plum-2)}
+.sc h4{font-size:20px;display:flex;justify-content:space-between;gap:8px}
+.sc .fit{font-size:12px;font-weight:700;padding:1px 9px;border-radius:99px;width:fit-content}
+.fit.f3{background:var(--sage);color:#fff}.fit.f2{background:var(--sage-l);color:#2F5E45}.fit.f1{background:#F2EEE9;color:var(--muted)}
+.sdet{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px;animation:in .3s ease}
+.sdet ol{margin:0;padding-right:22px}
+.sdet ol li{margin-bottom:4px}
+.exbox{background:var(--sun-l);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.when{display:flex;flex-wrap:wrap;gap:6px}
+/* مخطط الحصة */
+.plan{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+.ph{display:grid;grid-template-columns:120px minmax(0,1fr) 92px;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-right:6px solid var(--plum-2)}
+.ph:nth-child(2){border-right-color:var(--coral)}.ph:nth-child(3){border-right-color:var(--sun)}.ph:nth-child(4){border-right-color:var(--sage)}.ph:nth-child(5){border-right-color:var(--plum)}
+.ph b{font-family:var(--display);font-size:19px;color:var(--plum)}
+.ph .tm{display:flex;align-items:center;gap:4px}
+.ph .tm input{width:56px;border:1px solid var(--line);border-radius:10px;padding:6px;text-align:center}
+.ph .why{grid-column:2/-1;font-size:14.5px;color:var(--muted)}
+.tline{display:flex;height:16px;border-radius:99px;overflow:hidden}
+.tline i{display:block;height:100%}
+@media (max-width:980px){.filters,.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sdet{grid-template-columns:minmax(0,1fr)}.plan{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.filters,.sgrid{grid-template-columns:minmax(0,1fr)}.ph{grid-template-columns:minmax(0,1fr) 92px}.ph b{grid-column:1/-1}.ph .why{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<header class="top">
+  <svg class="bg" aria-hidden="true"><defs><pattern id="pt" width="56" height="56" patternUnits="userSpaceOnUse"><circle cx="28" cy="28" r="18" fill="none" stroke="#fff" stroke-width="1"/><circle cx="0" cy="0" r="18" fill="none" stroke="#fff" stroke-width="1"/><circle cx="56" cy="56" r="18" fill="none" stroke="#fff" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(#pt)"/></svg>
+  <div class="top-in">
+    <div class="seal" aria-hidden="true">ع</div>
+    <div class="who">
+      <h1>استوديو التعليم الذكي</h1>
+      <p>دليل تفاعلي للمعلمين والمعلمات في توظيف الذكاء الاصطناعي لتعليم ذوي الإعاقة الفكرية · تصميم وإعداد أ. عائشة حامد البحيري</p>
+    </div>
+    <span class="badge">@AishahAlbeheri</span>
+  </div>
+</header>
+
+<nav class="st" aria-label="محطات الاستوديو"><ul id="menu"></ul></nav>
+
+<main>
+
+<!-- الرئيسة -->
+<section class="v" id="home" data-t="البداية" data-i="✦">
+  <div class="hero">
+    <div class="hero-t">
+      <span class="tag c">مساحة عمل لمعلمي ومعلمات التربية الخاصة وبرامج الدمج</span>
+      <h2>من <em>الهدف</em> إلى يد المتعلم،<br>في ست محطات</h2>
+      <p class="lead">فهمٌ لدور الأداة، ثم اختيارٌ للاستراتيجية المناسبة، ثم تصميمٌ للمورد، ثم تكييفٌ للاحتياج، ثم مراجعةٌ قبل الاستخدام، ثم قياسٌ للأثر. الخريطة المجاورة مدخلٌ إلى كل محطة.</p>
+      <div class="chips"><a class="btn c" href="#strat" style="text-decoration:none">اختيار استراتيجية</a><a class="btn g" href="#planner" style="text-decoration:none">تخطيط حصة كاملة</a></div>
+    </div>
+    <div class="journey" id="journey" aria-label="خريطة الرحلة"></div>
+  </div>
+  <div class="idea" role="status"><span class="bulb" aria-hidden="true">؟</span><div><b style="color:var(--plum)">فكرة اليوم</b><p id="tip"></p></div><button class="btn g" id="nextTip">فكرة أخرى</button></div>
+  <div class="nums" id="nums"></div>
+</section>
+
+<!-- أفهم -->
+<section class="v" id="learn" data-t="أفهم" data-i="١">
+  <div class="vh"><span class="k">المحطة الأولى</span><h2>الذكاء الاصطناعي يقترح، والمعلم يقرّر</h2><p>أداة مساندة سريعة في الكتابة والتبسيط والاقتراح، لكنها لا تعرف المتعلم. الغاية ليست إنتاج محتوى أكثر، بل تعلّمٌ أوضح وأقرب إلى الاحتياج الحقيقي.</p></div>
+  <div class="duel">
+    <div class="ai"><span class="tag">ما تجيده الأداة</span><h3>اختصار وقت الإعداد</h3><ul><li>تبسيط نص الدرس إلى مستويات في دقائق</li><li>توليد أمثلة كثيرة من الحياة اليومية</li><li>صياغة قصص اجتماعية وتعليمات مصورة</li><li>اقتراح أنشطة وألعاب قصيرة متنوعة</li><li>تحليل المهارة إلى خطوات صغيرة</li></ul></div>
+    <div class="me"><span class="tag s">ما يبقى للمعلم</span><h3>الحكم التربوي</h3><ul><li>قد تخطئ الأداة في معلومة أو رقم بثقة تامة</li><li>قد تقترح مستوى أعلى من قدرة المتعلم</li><li>قد تأتي أمثلتها من بيئة غير بيئتنا</li><li>لا تعرف تاريخ المتعلم ولا ما ينجح معه</li><li>لا تغني عن الملاحظة المباشرة والتقويم</li></ul></div>
+  </div>
+  <div class="card">
+    <span class="tag c">تجربة تطبيقية</span><h3>من مسودة الأداة إلى صياغة المعلم</h3>
+    <div class="demo">
+      <div class="paper raw"><span class="muted">مسودة الأداة</span><p id="dRaw"></p></div>
+      <span class="arrow" aria-hidden="true">←</span>
+      <div class="paper"><span class="muted">بعد المراجعة التربوية</span><p id="dFin" style="font-weight:700;color:var(--plum)"></p></div>
+    </div>
+    <button class="btn g" id="dNext">مثال آخر</button>
+  </div>
+  <h3 style="font-size:26px">لماذا يناسب تعليم ذوي الإعاقة الفكرية؟</h3>
+  <div class="five" id="five"></div>
+  <h3 style="font-size:26px">ثلاثة أسئلة قبل أي أداة: التصميم الشامل للتعلم</h3>
+  <div class="grid g3">
+    <div class="card"><span class="tag">تمثيل متعدد</span><h3>كيف يستقبل المتعلم المعلومة؟</h3><p class="muted">نص مبسّط، صورة، صوت، نموذج محسوس</p></div>
+    <div class="card"><span class="tag c">مشاركة متعددة</span><h3>ما الذي يدفعه إلى التعلم؟</h3><p class="muted">لعبة، اختيار، موضوع من اهتماماته</p></div>
+    <div class="card"><span class="tag s">تعبير متعدد</span><h3>كيف يُظهر ما تعلّمه؟</h3><p class="muted">إشارة، رسم، بطاقة، تسجيل صوتي</p></div>
+  </div>
+  <h3 style="font-size:26px">سلّم الدعم: الهدف واحد والطريق ثلاثة</h3>
+  <div class="ladder">
+    <div><h4>دعم كامل</h4><p>صور لكل بند، اختيار من صورتين، بند محلول نموذجًا</p></div>
+    <div><h4>دعم جزئي</h4><p>صور مساندة، إجابة بكلمة أو رقم، تلميح عند الحاجة</p></div>
+    <div><h4>استقلال</h4><p>موقف حياتي قصير يحله المتعلم دون صور</p></div>
+  </div>
+</section>
+
+<!-- الاستراتيجيات -->
+<section class="v" id="strat" data-t="الاستراتيجيات" data-i="٢">
+  <div class="vh"><span class="k">المحطة الثانية</span><h2>بنك الاستراتيجيات ومحدِّد الاختيار</h2><p>استراتيجيات مثبتة الفاعلية في تعليم ذوي الإعاقة الفكرية. تحديد نوع الهدف ومرحلة الدرس واحتياج المتعلم يرتّب الاستراتيجيات حسب ملاءمتها، والضغط على أي استراتيجية يعرض طريقة تنفيذها ومثالًا عليها وأمرًا جاهزًا للذكاء الاصطناعي.</p></div>
+  <div class="filters">
+    <div class="card"><h4>١. نوع الهدف</h4><div class="chips" id="fG"></div></div>
+    <div class="card"><h4>٢. مرحلة الدرس</h4><div class="chips" id="fS"></div></div>
+    <div class="card"><h4>٣. احتياج المتعلم</h4><div class="chips" id="fN"></div></div>
+  </div>
+  <div class="libbar"><span class="muted" id="sCount"></span><button class="btn g" id="sReset">إلغاء التحديد</button></div>
+  <div class="sgrid" id="sgrid"></div>
+</section>
+
+<!-- مخطط الحصة -->
+<section class="v" id="planner" data-t="مخطط الحصة" data-i="٣">
+  <div class="vh"><span class="k">أداة احترافية</span><h2>مخطط الحصة الاستراتيجي</h2><p>بناء الحصة على خمس مراحل، لكل مرحلة استراتيجية وزمن. يتكوّن مع الاختيار مخططٌ مكتوب جاهز، وأمرٌ يطلب من الذكاء الاصطناعي إعداد مواد الحصة كاملة وفق هذه الاستراتيجيات.</p></div>
+  <div class="plan">
+    <div class="card sticky">
+      <div class="field"><label for="pS">المادة</label><select id="pS"><option>الرياضيات</option><option>لغتي</option><option>العلوم</option><option>الدراسات الإسلامية</option><option>المهارات الحياتية</option><option>المهارات الاجتماعية</option></select></div>
+      <div class="field"><label for="pT">عنوان الدرس</label><input type="text" id="pT" value="الجمع ضمن العدد عشرة"></div>
+      <div class="field"><label for="pG">الهدف الإجرائي</label><input type="text" id="pG" value="أن يجمع المتعلم عددين مجموعهما أقل من عشرة بالمحسوسات"></div>
+      <div class="field"><label for="pD">وصف المتعلمين (دون أسماء أو تشخيص)</label><textarea id="pD">يعدّون حتى عشرة، ويتعلمون بالصور والمحسوسات، ويحتاجون تعليمات قصيرة</textarea></div>
+      <div class="field"><label>توزيع الزمن (<span id="pTot"></span> دقيقة)</label><div class="tline" id="pLine"></div></div>
+    </div>
+    <div class="grid" style="gap:10px">
+      <div class="grid" style="gap:10px" id="phases"></div>
+      <div class="out"><h3>المخطط المكتوب</h3><pre id="pOut"></pre><div class="chips"><button class="btn c" id="pCopy">نسخ المخطط</button><button class="btn g" id="pAI" style="color:#fff;border-color:#fff">نسخ أمر إعداد مواد الحصة</button></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- أصمّم -->
+<section class="v" id="build" data-t="أصمّم" data-i="٤">
+  <div class="vh"><span class="k">المحطة الثالثة</span><h2>منشئ الأمر</h2><p>أفضل أمر ليس الأطول بل الأوضح. اكتمال العناصر يكوّن الأمر مباشرة وجاهزًا للنسخ. الأمثلة المكتوبة للتوضيح، ويُستبدل بها وصف المتعلم الحقيقي.</p></div>
+  <div class="build">
+    <div class="grid" style="gap:12px" id="bf"></div>
+    <div class="out sticky" aria-live="polite">
+      <h3>الأمر الجاهز</h3>
+      <pre id="bOut"></pre>
+      <div class="warn" id="bWarn" hidden></div>
+      <div class="chips"><button class="btn c" id="bCopy">نسخ الأمر</button><a class="btn g" href="#lab" id="bLab" style="text-decoration:none;color:#fff;border-color:#fff">فحصه في المختبر</a></div>
+    </div>
+  </div>
+  <h3 style="font-size:26px">قبل وبعد: أمر واحد يغيّر النتيجة كلها</h3>
+  <div class="grid" id="ex" style="gap:14px"></div>
+  <div class="card"><span class="tag y">أوامر المتابعة</span><h3>حين لا تأتي النتيجة كما يُراد، لا حاجة للبدء من جديد</h3><p class="muted">الضغط على العبارة ينسخها لإرسالها في المحادثة نفسها.</p><div class="follow" id="follow"></div></div>
+</section>
+
+<!-- مختبر الأمر -->
+<section class="v" id="lab" data-t="مختبر الأمر" data-i="٥">
+  <div class="vh"><span class="k">أداة فحص</span><h2>مختبر الأمر</h2><p>لصق أي أمر هنا يكفي لفحصه على تسعة عناصر للأمر الجيد، مع اقتراح ما ينقصه، وتنبيه عند وجود بيانات لا يصح إدخالها.</p></div>
+  <div class="lab">
+    <div class="card">
+      <label class="field"><span style="font-weight:700;color:var(--plum)">نص الأمر</span><textarea id="lIn" style="min-height:200px" placeholder="مثال: اعمل لي ورقة عمل عن الجمع"></textarea></label>
+      <div class="chips"><button class="chip" data-s="weak">تجربة أمر ضعيف</button><button class="chip" data-s="strong">تجربة أمر قوي</button><button class="chip" data-s="clear">مسح</button></div>
+    </div>
+    <div class="grid" style="gap:12px">
+      <div class="card"><div class="ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="50" fill="none" stroke="#EFE7DD" stroke-width="14"/><circle id="lArc" cx="60" cy="60" r="50" fill="none" stroke="var(--coral)" stroke-width="14" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)" style="transition:stroke-dashoffset .4s,stroke .4s"/><text id="lNum" x="60" y="70" text-anchor="middle" font-family="Amiri" font-size="30" fill="var(--plum)">٠</text></svg><div><h3 id="lVerdict">في انتظار الأمر</h3><p class="muted" id="lHint">يبدأ الفحص فور الكتابة.</p></div></div></div>
+      <div class="warn" id="lWarn" hidden></div>
+      <div class="card"><span class="tag">العناصر التسعة</span><div class="checks" id="lChecks"></div></div>
+      <div class="card" id="lTips"></div>
+    </div>
+  </div>
+</section>
+
+<!-- حقيبة الدرس -->
+<section class="v" id="kit" data-t="حقيبة الدرس" data-i="٦">
+  <div class="vh"><span class="k">إعداد سريع</span><h2>حقيبة الدرس في دقيقة</h2><p>كتابة الدرس وهدفه مرة واحدة تُنتج خمسة أوامر مترابطة تغطي الحصة: التبسيط، ونشاط بثلاثة مستويات، ودعم بصري، وتقويم، ورسالة للأسرة.</p></div>
+  <div class="kit">
+    <div class="card sticky">
+      <div class="field"><label for="kS">المادة</label><select id="kS"><option>الرياضيات</option><option>لغتي</option><option>العلوم</option><option>الدراسات الإسلامية</option><option>المهارات الحياتية</option><option>المهارات الاجتماعية</option></select></div>
+      <div class="field"><label for="kT">عنوان الدرس</label><input type="text" id="kT" value="النقود: الريال"></div>
+      <div class="field"><label for="kG">الهدف</label><input type="text" id="kG" value="أن يدفع المتعلم المبلغ الصحيح لشراء غرض من المقصف"></div>
+      <div class="field"><label for="kD">وصف المتعلم (دون اسم أو تشخيص)</label><textarea id="kD">يتعرف على الأعداد حتى عشرة، ويتعلم بالصور والمحسوسات، ويحتاج تعليمات قصيرة</textarea></div>
+      <button class="btn c" id="kAll">نسخ الحقيبة كاملة</button>
+    </div>
+    <div class="pack" id="pack"></div>
+  </div>
+</section>
+
+<!-- المكتبة -->
+<section class="v" id="library" data-t="المكتبة" data-i="٧">
+  <div class="vh"><span class="k">أوامر جاهزة</span><h2>مكتبة الأوامر</h2><p>نسخ الأمر ثم استبدال ما بين القوسين المربعين بالدرس المطلوب. النجمة تحفظ الأمر في «المفضّلة».</p></div>
+  <div class="libbar"><input type="search" id="q" placeholder="بحث: قصة، نقود، وضوء، تعزيز…" aria-label="بحث في الأوامر"><button class="btn g" id="rnd">أمر عشوائي</button><span class="muted" id="cnt"></span></div>
+  <div class="chips" id="cats"></div>
+  <div class="grid g3" id="lib"></div>
+</section>
+
+<!-- أكيّف -->
+<section class="v" id="adapt" data-t="أكيّف" data-i="٨">
+  <div class="vh"><span class="k">المحطة الرابعة</span><h2>بنك التكييفات</h2><p>اختيار السمة الأبرز لدى المتعلم يعرض تحتها مباشرة استراتيجيات تكييف مجرّبة وأمرًا جاهزًا يطبقها على أي درس.</p></div>
+  <div class="grid g3" id="needs"></div>
+</section>
+
+<!-- الأدوات -->
+<section class="v" id="tools" data-t="بوصلة الأدوات" data-i="٩">
+  <div class="vh"><span class="k">ماذا أستخدم؟</span><h2>بوصلة الأدوات</h2><p>أداة محادثة وأداة تصميم تكفيان لأغلب احتياجات الفصل. اختيار نوع المنتج المطلوب يعرض الأداة المناسبة والخطوة الأولى، مع الالتزام بما تسمح به جهة العمل.</p></div>
+  <div class="want" id="want"></div>
+  <div class="grid g4" id="toolGrid"></div>
+</section>
+
+<!-- أراجع -->
+<section class="v" id="safe" data-t="أراجع" data-i="١٠">
+  <div class="vh"><span class="k">المحطة الخامسة</span><h2>بوابة المراجعة</h2><p>مراجعة، فتعديل، فتبسيط، ثم استخدام. لا يصل أي مورد إلى المتعلم قبل أن تُفتح البوابة.</p></div>
+  <div class="gate">
+    <div id="gate"></div>
+    <div class="door sticky" id="door"><svg viewBox="0 0 90 110" aria-hidden="true"><rect x="8" y="6" width="74" height="100" rx="8" fill="#fff" opacity=".6"/><rect id="leaf" x="14" y="12" width="62" height="94" rx="5" fill="var(--plum-2)" style="transform-origin:14px 50px;transition:transform .5s"/><circle cx="66" cy="60" r="4" fill="var(--sun)"/></svg><h3 id="dT">البوابة مغلقة</h3><p class="muted" id="dP"></p><button class="btn g" id="gReset">بدء مورد جديد</button></div>
+  </div>
+  <div class="card">
+    <span class="tag c">مدرّب الوصف الآمن</span><h3>وصف ما يحتاجه المتعلم ليتعلم، لا من يكون</h3>
+    <textarea id="sIn">متعلم في المرحلة المتوسطة، يتعلم بالصور والمحسوسات، ويحتاج تعليمات قصيرة</textarea>
+    <p id="sOut" class="muted"></p>
+  </div>
+  <h3 style="font-size:26px">سبع قواعد ذهبية</h3>
+  <div class="grid g3" id="rules"></div>
+</section>
+
+<!-- عيادة -->
+<section class="v" id="fix" data-t="العيادة" data-i="١١">
+  <div class="vh"><span class="k">حين لا تأتي النتيجة كما يُراد</span><h2>عيادة المشكلات</h2><p>أغلب المشكلات تُحل بجملة متابعة واحدة في المحادثة نفسها.</p></div>
+  <div class="grid" id="fixes" style="gap:10px"></div>
+</section>
+
+<!-- أنمو -->
+<section class="v" id="grow" data-t="أنمو" data-i="١٢">
+  <div class="vh"><span class="k">المحطة السادسة</span><h2>رحلة الشهر الأول وقياس الأثر</h2><p>خطوة صغيرة كل أسبوع: مهارة واحدة وتجربة واحدة، ثم قياس الفرق قبل الاستخدام وبعده لمعرفة ما يستحق الاستمرار.</p></div>
+  <div class="card" style="flex-direction:row;align-items:center;gap:14px"><b id="gC" style="font-family:var(--display);font-size:28px;color:var(--plum);white-space:nowrap"></b><div class="bar" style="flex:1"><i id="gB"></i></div></div>
+  <div class="weeks" id="weeks"></div>
+  <h3 style="font-size:26px">تحديات قصيرة لتثبيت المهارة</h3>
+  <div class="grid g3" id="chs"></div>
+  <div class="card">
+    <span class="tag s">مقياس الأثر</span><h3>قبل الاستخدام وبعده (من ١ إلى ٥)</h3>
+    <div id="meters"></div>
+    <p id="mSum" style="font-weight:700;color:var(--plum)"></p>
+  </div>
+  <div class="card"><span class="tag y">أسئلة للتأمل الذاتي</span><ul style="margin:0;padding-right:20px" id="refl"></ul><p class="muted">تقييم، فتطوير، فأثر أكبر.</p></div>
+</section>
+
+<!-- قاموس -->
+<section class="v" id="terms" data-t="القاموس" data-i="١٣">
+  <div class="vh"><span class="k">الضغط على البطاقة يقلبها</span><h2>قاموس المصطلحات</h2></div>
+  <div class="grid g4" id="tg"></div>
+</section>
+
+</main>
+
+<footer><b>أ. عائشة حامد البحيري</b><p>معلم خبير · التربية الخاصة</p><p class="en">@AishahAlbeheri</p></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const AR='٠١٢٣٤٥٦٧٨٩',ar=n=>String(n).replace(/\d/g,d=>AR[d]);
+const store={get(k,d){try{const v=localStorage.getItem('studio2:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('studio2:'+k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('تم النسخ')}catch(e){toast('تعذّر النسخ؛ يمكن تحديد النص ونسخه يدويًا')}}
+const SENS=/متلازم|توحد|داون|نسبة ذكاء|رقم الهوية|الهوية الوطنية|تقرير طبي|التقرير الطبي|تشخيص|شلل|صرع/;
+const esc=t=>t.replace(/</g,'&lt;');
+
+/* التنقل */
+const views=[...document.querySelectorAll('section.v')];
+$('#menu').innerHTML=views.map(v=>`<li><a href="#${v.id}" data-v="${v.id}"><i>${v.dataset.i}</i>${v.dataset.t}</a></li>`).join('');
+function route(){const id=location.hash.slice(1);const v=views.find(x=>x.id===id)||views[0];
+  views.forEach(x=>x.classList.toggle('on',x===v));
+  document.querySelectorAll('#menu a').forEach(a=>{const on=a.dataset.v===v.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})});
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+/* خريطة الرحلة */
+const STOPS=[['learn','١','أفهم','الدور والحدود'],['strat','٢','أختار','الاستراتيجية المناسبة'],['build','٣','أصمّم','أمر بعناصر واضحة'],['adapt','٤','أكيّف','حسب الاحتياج'],['safe','٥','أراجع','قبل الاستخدام'],['grow','٦','أقيس الأثر','وأطوّر الممارسة']];
+function drawJourney(){const j=$('#journey');const W=j.clientWidth,H=j.clientHeight;const narrow=W<460;
+  const pts=narrow?STOPS.map((s,i)=>[W*(i%2?0.7:0.3),H*(0.08+i*0.155)]):STOPS.map((s,i)=>[W*(0.1+i*0.16),H*(i%2?0.68:0.26)]);
+  let d=`M${W-pts[0][0]} ${pts[0][1]}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];const ax=W-a[0],bx=W-b[0];d+=` C${ax} ${(a[1]+b[1])/2} ${bx} ${(a[1]+b[1])/2} ${bx} ${b[1]}`}
+  j.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/></svg>`+
+  STOPS.map((s,i)=>`<a class="stop" href="#${s[0]}" style="right:${pts[i][0]}px;top:${pts[i][1]}px;transform:translate(50%,-30%)"><b>${s[1]}</b><span>${s[2]}</span><small>${s[3]}</small></a>`).join('')}
+const jro=new ResizeObserver(drawJourney);jro.observe($('#journey'));
+
+/* فكرة اليوم */
+const TIPS=['طلب ثلاث نسخ من ورقة العمل نفسها بدل نسخة واحدة يخدم الفصل كله.','إضافة «بجمل لا تزيد على خمس كلمات» إلى أي أمر لمتعلم في بداية القراءة.','الأمثلة من المقصف والبقالة والمنزل تجعل المهارة أبقى أثرًا.','حين تطول الإجابة تكفي عبارة: «اختصرها إلى النصف دون حذف الأمثلة».','تحليل المهارة إلى خطوات صغيرة قبل طلب النشاط يوضح نقطة البداية.','طلب طريقة بسيطة لقياس الهدف في نهاية كل مورد.','حفظ الأوامر الناجحة بالنجمة في المكتبة يبني مكتبة خاصة مع الوقت.','طلب «تعليمات مصورة» بدل «تعليمات»، ثم تصميم الصور في أداة التصميم.','القصة الاجتماعية قبل أي موقف جديد: رحلة، اختبار، تغيير في الجدول.','قراءة كل مخرج بعين المتعلم: هل يفهم كل كلمة فيه؟','التجربة الحقيقية بالمحسوسات أقوى من الصورة متى أمكنت.','النمذجة قبل الممارسة: «أنا أعمل، نعمل معًا، أنت تعمل».','التلقين الأقل يُسحب تدريجيًا حتى يصل المتعلم إلى الاستقلال.'];
+let ti=Math.floor(Math.random()*TIPS.length);const showTip=()=>$('#tip').textContent=TIPS[ti];
+$('#nextTip').onclick=()=>{ti=(ti+1)%TIPS.length;showTip()};
+
+/* أفهم */
+const DEMO=[['القسمة عملية حسابية تستخدم لتوزيع كمية معينة بالتساوي على مجموعات.','القسمة: نوزّع الأشياء بالتساوي.'],['الطفو هو قدرة الجسم على البقاء على سطح السائل نتيجة قوة الدفع.','بعض الأشياء تبقى فوق الماء. هذا طفو.'],['يجب على المتعلم الانتظار حتى يحين دوره وعدم مقاطعة زملائه أثناء النشاط.','أنتظر دوري. ثم أتكلم.'],['النقود وسيلة تبادل تستخدم لشراء السلع والخدمات.','بالريال نشتري ما نحتاج.']];
+let di=0;const showDemo=()=>{$('#dRaw').textContent=DEMO[di][0];$('#dFin').textContent=DEMO[di][1]};
+$('#dNext').onclick=()=>{di=(di+1)%DEMO.length;showDemo()};
+const FIVE=[['تبسيط اللغة','تحويل العبارات الأكاديمية الطويلة إلى جمل أقصر وأوضح، مع حد لطول الجملة.'],['التكرار بأساليب مختلفة','المفهوم نفسه في مثال وسؤال وقصة وصورة وموقف حياتي، دون ملل.'],['مراعاة الفروق الفردية','نشاط سهل وآخر أكثر تقدمًا، والهدف التعليمي واحد.'],['دعم التعلم البصري','بطاقات وصور ورموز وخطوات مرئية تثبّت الفهم وتقلل التجريد.'],['ربط التعلم بالحياة','التسوق، والطعام، والنظافة، وترتيب الأدوات، واستخدام النقود.']];
+$('#five').innerHTML=FIVE.map((f,i)=>`<div class="card"><span class="n">${ar(i+1)}</span><h3 style="font-size:19px">${f[0]}</h3><p class="muted">${f[1]}</p></div>`).join('');
+
+/* الاستراتيجيات */
+const GOALS=['مهارة أكاديمية','مفهوم','مهارة حياتية','سلوك واجتماعي','تواصل'];
+const STAGES=['تهيئة','عرض','ممارسة موجهة','ممارسة مستقلة','تقويم وتعميم'];
+const NEEDS_K=['تشتت الانتباه','صعوبة القراءة','ضعف الذاكرة','صعوبة التعبير','بطء المعالجة','قلق من الجديد'];
+// [الاسم، الفكرة، الأهداف، المراحل، الاحتياجات، الخطوات، المثال، الأمر]
+const STRAT=[
+['النمذجة المتدرجة','أنا أعمل، نعمل معًا، أنت تعمل: انتقال منظم من أداء المعلم إلى أداء المتعلم المستقل.',[0,2,3],[1,2,3],[2,4],['أداء المهارة أمام المتعلم مع التفكير بصوت مسموع','أداء المهارة معًا خطوة بخطوة مع تلقين عند الحاجة','أداء المتعلم وحده مع تغذية راجعة فورية','تكرار الدورة في موقف مختلف للتعميم'],'في درس غسل اليدين: يغسل المعلم يديه ويسمّي كل خطوة، ثم يغسلان معًا، ثم يغسل المتعلم وحده بينما يلاحظ المعلم ويعزّز.','صمّم خطة نمذجة متدرجة (أنا أعمل، نعمل معًا، أنت تعمل) لتعليم [المهارة] لمتعلم من ذوي الإعاقة الفكرية، مع عبارات المعلم في كل مرحلة، ومعيار للانتقال من مرحلة إلى التالية.'],
+['تحليل المهمة والتسلسل','تجزئة المهارة إلى خطوات صغيرة متتابعة، وتعليمها بالتسلسل الأمامي أو العكسي.',[2,0],[1,2],[2,4],['تحليل المهارة إلى خطوات صغيرة قابلة للملاحظة','قياس الأداء الحالي في كل خطوة','اختيار التسلسل: أمامي (من الخطوة الأولى) أو عكسي (من الأخيرة)','تعليم خطوة واحدة جديدة في كل مرة مع تعزيز','دمج الخطوات حتى أداء المهارة كاملة'],'ارتداء المعطف بالتسلسل العكسي: يُنجز المعلم كل الخطوات عدا الأخيرة (إغلاق السحاب) فيؤديها المتعلم ويشعر بالإنجاز، ثم يتراجع خطوة كل مرة.','حلّل مهارة [المهارة] إلى ٨ خطوات صغيرة قابلة للملاحظة، كل خطوة في أربع كلمات مع وصف صورة، ثم اقترح هل يناسبها التسلسل الأمامي أم العكسي ولماذا، وأعدّ جدول رصد لكل خطوة.'],
+['التعلم الخالي من الأخطاء','تقديم الدعم الكافي منذ البداية حتى يستجيب المتعلم صحيحًا، ثم سحب الدعم تدريجيًا.',[0,1,4],[1,2],[4,5],['ترتيب الموقف بحيث تكون الإجابة الصحيحة واضحة جدًا','تقديم التلقين قبل الخطأ لا بعده','تعزيز كل استجابة صحيحة فورًا','سحب التلقين تدريجيًا مع بقاء النجاح'],'في التعرف على الريال: تُعرض ورقة الريال وحدها أولًا، ثم بجانب بطاقة فارغة، ثم بجانب ورقة خمسة ريالات مع تلميح لوني يُسحب لاحقًا.','صمّم تسلسلًا من ٦ محاولات بطريقة التعلم الخالي من الأخطاء لتعليم [المفهوم]، تبدأ بأعلى دعم وتنتهي بالاستقلال، مع تحديد التلقين في كل محاولة وطريقة سحبه.'],
+['هرم التلقين وسحبه','استخدام أقل قدر من المساعدة يحقق الاستجابة: جسدي، فنموذجي، فإيمائي، فلفظي، فبصري، ثم الاستقلال.',[0,2,3,4],[2,3],[4,2],['تحديد مستوى التلقين المناسب للمتعلم الآن','البدء بالمستوى الذي يضمن النجاح','الانتقال إلى مستوى أخف بعد ثلاث استجابات صحيحة متتالية','تسجيل مستوى التلقين في كل جلسة لمتابعة التقدم'],'في كتابة الاسم: توجيه اليد جسديًا، ثم كتابة المعلم أمامه ليقلّد، ثم الإشارة إلى الحرف، ثم كلمة «ابدأ» فقط.','أعدّ جدول تلقين متدرج من خمسة مستويات لمهارة [المهارة]، مع عبارة أو حركة المعلم في كل مستوى، ومعيار الانتقال، ونموذج تسجيل يومي لمستوى التلقين.'],
+['التأخير الزمني','تقديم التلقين بعد ثوانٍ محددة من التعليمة، وزيادتها تدريجيًا لإتاحة الاستجابة المستقلة.',[0,4,1],[2,3],[4,1],['البدء بتأخير صفري: التعليمة ثم الإجابة الصحيحة فورًا','زيادة الانتظار إلى ثانيتين ثم أربع','تعزيز الاستجابة المستقلة بقوة أكبر من المُلقّنة','الثبات على الزمن حتى يستقر الأداء'],'في قراءة كلمات بصرية: «ما هذه؟» ثم ينطق المعلم «باب» فورًا، وبعد أيام ينتظر ثلاث ثوانٍ قبل النطق.','صمّم برنامجًا بالتأخير الزمني المتدرج لتعليم [قائمة كلمات أو أعداد]، مع جدول الثواني لكل مرحلة، ومعيار الانتقال، ونموذج تسجيل.'],
+['من المحسوس إلى المجرد','تعليم المفهوم على ثلاث مراحل: أشياء حقيقية، ثم صور ورسوم، ثم رموز وأرقام.',[1,0],[1,2,3],[1,2],['البدء بأشياء يمسكها المتعلم ويحركها','الانتقال إلى صور أو رسوم للأشياء نفسها','الوصول إلى الرمز أو الرقم مع ربطه بالمرحلتين السابقتين','العودة إلى المحسوس عند أي تعثر'],'في الجمع: عدّ ٣ أقلام و٢ أقلام ثم ضمّها، ثم رسم دوائر، ثم كتابة ٣ + ٢ = ٥.','صمّم ثلاثة أنشطة متتابعة لتعليم [المفهوم الرياضي] بالمراحل: محسوس بأدوات من الفصل، ثم شبه محسوس بالصور، ثم مجرد بالأرقام، مع سؤالين لكل مرحلة.'],
+['التعزيز الإيجابي والرمزي','تقوية السلوك المرغوب بنتيجة محببة فورية، أو برموز تُستبدل لاحقًا بمعزز.',[3,0],[2,3,4],[0,5],['تحديد السلوك المستهدف بدقة وبصيغة إيجابية','اختيار المعززات مع المتعلم','التعزيز الفوري في البداية ثم المتقطع','الثناء المحدد: وصف ما فعله المتعلم بالضبط'],'لوحة خمس نجوم للبقاء في المقعد خلال النشاط، وعند اكتمالها يختار المتعلم بين وقت للرسم أو ملصق.','اقترح لوحة تعزيز رمزي لمتعلم يحتاج إلى [السلوك المستهدف]، بخمس نجوم، وقائمة معززات متنوعة، وعشر عبارات ثناء محددة، وخطة للانتقال من التعزيز المستمر إلى المتقطع.'],
+['القصص الاجتماعية','قصة قصيرة بضمير المتكلم تشرح موقفًا اجتماعيًا وما يُتوقع فعله فيه.',[3,4],[0,1],[5,3],['تحديد الموقف الذي يصعب على المتعلم','كتابة جمل وصفية وتوجيهية إيجابية بضمير المتكلم','دعم كل جملة بصورة','قراءتها قبل الموقف مباشرة ولأيام متتالية'],'قبل الرحلة المدرسية: «سنذهب بالحافلة. سأجلس في مقعدي. إذا شعرت بالقلق أخبر معلمي».','اكتب قصة اجتماعية من ست صفحات بضمير المتكلم عن [الموقف]، جملة إيجابية واحدة في كل صفحة، مع وصف صورة لكل صفحة، وما يفعله المتعلم إذا شعر بالقلق.'],
+['الجداول والدعائم البصرية','جداول مصورة وبطاقات «أولًا ثم» ومؤقتات توضح ما سيحدث وتقلل القلق والتشتت.',[3,2,4],[0,2,3],[0,5,2],['تحديد أنشطة اليوم أو الحصة','تمثيل كل نشاط ببطاقة صورة وكلمة','مراجعة الجدول في بداية الحصة','نقل البطاقة إلى «انتهيت» بعد كل نشاط'],'بطاقة «أولًا ورقة العمل، ثم المكعبات» تساعد المتعلم على إنهاء المهمة قبل النشاط المحبب.','صمّم جدولًا بصريًا لحصة [المادة] من خمس محطات، لكل محطة كلمة ورمز، مع بطاقة «أولًا ثم»، وعبارات تهيئة للانتقال بين المحطات.'],
+['التعلم متعدد الحواس','إشراك البصر والسمع واللمس والحركة معًا لتثبيت المعلومة.',[0,1],[0,1,2],[1,2,0],['تقديم المعلومة بالنظر والاستماع','إضافة لمس: رمل، صلصال، حروف بارزة','إضافة حركة: كتابة في الهواء، قفز على الأرقام','ربط الحواس في نشاط واحد قصير'],'في حرف الباء: يرى الحرف، وينطقه، ويرسمه على الرمل بإصبعه، ويلتقط صورًا لأشياء تبدأ به.','اقترح خمسة أنشطة متعددة الحواس لتعليم [الحرف أو المفهوم]، لكل نشاط الحاسة المستهدفة والأدوات من الفصل والمنزل وزمن لا يزيد على خمس دقائق.'],
+['لعب الأدوار والمحاكاة','تمثيل مواقف حياتية واقعية في بيئة آمنة قبل مواجهتها.',[3,2,4],[2,3,4],[5,3],['اختيار موقف حقيقي يحتاجه المتعلم','نمذجة الدور أولًا من المعلم','تبادل الأدوار مع الزملاء','تطبيق في الموقف الحقيقي متى أمكن'],'محاكاة الشراء من المقصف: طاولة وبطاقات أسعار ونقود حقيقية، ثم زيارة المقصف فعلًا.','صمّم ثلاثة مواقف لعب أدوار لتعليم [المهارة الاجتماعية أو الحياتية]، مع الأدوار، والعبارات المقترحة لكل شخصية، والأدوات، وأسئلة نقاش قصيرة بعد التمثيل.'],
+['تعليم الأقران والتعاون','تعلم المتعلمين من بعضهم في أزواج أو مجموعات صغيرة بأدوار واضحة.',[3,0,4],[2,3],[0,3],['تكوين أزواج متكاملة القدرات','تحديد دور واضح لكل فرد: قارئ، مساعد، مسجّل','تدريب القرين على المساعدة دون إنجاز العمل عنه','تعزيز التعاون لا النتيجة فقط'],'في المطابقة: يمسك أحدهما البطاقة ويقرؤها، ويختار الآخر الصورة، ثم يتبادلان الدور.','صمّم نشاطًا تعاونيًا في أزواج لدرس [العنوان]، بدورين واضحين، وتعليمات من ثلاث خطوات مصورة، وبطاقة تقييم ذاتي بسيطة للتعاون.'],
+['التعلم باللعب','تحويل الهدف إلى لعبة قصيرة ذات قواعد بسيطة تزيد الدافعية والتكرار.',[0,1,3],[0,2,3],[0,5],['اختيار هدف واحد للعبة','قواعد لا تزيد على ثلاث','جولات قصيرة متكررة مع تعزيز','ربط الفوز بالمحاولة لا بالمقارنة'],'لعبة «صيد الأرقام»: أرقام على بطاقات أسماك، والمتعلم يصطاد الرقم الذي ينطقه المعلم.','اقترح ثلاث ألعاب تعليمية قصيرة لتحقيق [الهدف]، لكل لعبة القواعد والأدوات من الفصل والزمن وطريقة تعديلها لمستويين.'],
+['التدريس في البيئة الطبيعية','تعليم المهارة في مكانها الحقيقي وتوقيتها الطبيعي لضمان التعميم.',[2,4,3],[3,4],[2],['تحديد المواقف الطبيعية التي تظهر فيها المهارة','استثمار الموقف عند حدوثه','التعزيز بالنتيجة الطبيعية للمهارة','التنسيق مع الأسرة لنقلها إلى المنزل'],'تعلم طلب الماء بالبطاقة في وقت الفسحة الحقيقي، والتعزيز هو الحصول على الماء.','حدّد خمسة مواقف طبيعية في المدرسة والمنزل لممارسة [المهارة]، مع ما يفعله المعلم وولي الأمر في كل موقف، ورسالة قصيرة للأسرة.'],
+['المراجعة الموزعة','تكرار قصير متباعد عبر الأيام بدل التكرار الكثيف في جلسة واحدة.',[0,1],[0,4],[2],['تقسيم المراجعة إلى جلسات من خمس دقائق','مراجعة في اليوم التالي ثم بعد ثلاثة أيام ثم أسبوع','بدء كل حصة بمراجعة سريعة للسابق','تسجيل ما ثبت وما يحتاج إعادة'],'بطاقات الكلمات البصرية تُراجع ثلاث دقائق كل صباح، وتُنقل الكلمة المتقنة إلى صندوق «أتقنت».','أعدّ خطة مراجعة موزعة لأسبوعين لمحتوى [الدرس]، بأسئلة سريعة لخمس دقائق لكل يوم، وجدول متابعة لما أتقنه المتعلم.'],
+['المنظمات البصرية والتصنيف','تنظيم المعلومة في جداول وأشكال ومجموعات تُظهر العلاقات.',[1,4],[1,4],[3,1],['اختيار شكل بسيط: عمودان، دائرة، تسلسل','البدء بأمثلة واضحة جدًا','تصنيف المتعلم للصور في المنظم','التعبير عن المنظم بالإشارة أو الكلمة'],'منظم «يطفو / يغوص» بعمودين، يضع المتعلم صور الأشياء بعد تجربتها في وعاء ماء.','صمّم منظمًا بصريًا بسيطًا لدرس [العنوان]، مع ثماني بطاقات صور للتصنيف، وسؤالين للتعبير بالإشارة أو بكلمة.']];
+let fg=-1,fs=-1,fn=-1,so=-1;
+function chipsF(el,arr,cur){el.innerHTML=arr.map((a,i)=>`<button class="chip ${i===cur?'on':''}" data-i="${i}">${a}</button>`).join('')}
+function score(s){let n=0;if(fg>=0&&s[2].includes(fg))n++;if(fs>=0&&s[3].includes(fs))n++;if(fn>=0&&s[4].includes(fn))n++;return n}
+function strat(scroll){chipsF($('#fG'),GOALS,fg);chipsF($('#fS'),STAGES,fs);chipsF($('#fN'),NEEDS_K,fn);
+  const act=[fg,fs,fn].filter(x=>x>=0).length;
+  const L=STRAT.map((s,i)=>({s,i,sc:score(s)})).filter(x=>!act||x.sc>0).sort((a,b)=>b.sc-a.sc||a.i-b.i);
+  $('#sCount').textContent=act?`${ar(L.length)} استراتيجية مناسبة، مرتبة حسب الملاءمة`:`${ar(STRAT.length)} استراتيجية`;
+  $('#sgrid').innerHTML=L.map(({s,i,sc})=>{const fit=act?(sc===act?['f3','ملاءمة عالية']:sc>=2?['f2','ملاءمة جيدة']:['f1','ملاءمة جزئية']):null;
+    return `<button class="sc ${i===so?'on':''}" data-s="${i}" aria-expanded="${i===so}"><h4>${s[0]}<span style="color:var(--coral)">${i===so?'▴':'▾'}</span></h4>${fit?`<span class="fit ${fit[0]}">${fit[1]}</span>`:''}<span class="muted">${s[1]}</span></button>`+(i===so?detail(s):'')}).join('');
+  if(so>=0&&$('#cpS')){$('#cpS').onclick=()=>copy(STRAT[so][7]);if(scroll)document.querySelector(`[data-s="${so}"]`).scrollIntoView({block:'start',behavior:'smooth'})}}
+function detail(s){return `<div class="sdet"><div class="card"><span class="tag">طريقة التنفيذ</span><ol>${s[5].map(x=>`<li>${x}</li>`).join('')}</ol><div class="when">${s[2].map(g=>`<span class="tag s">${GOALS[g]}</span>`).join('')}${s[3].map(g=>`<span class="tag y">${STAGES[g]}</span>`).join('')}</div></div><div class="exbox"><span class="tag c">مثال تطبيقي</span><p>${s[6]}</p><p class="muted"><b>تناسب احتياج:</b> ${s[4].map(n=>NEEDS_K[n]).join('، ')}</p></div><div class="out"><h4>أمر للذكاء الاصطناعي</h4><pre>${s[7]}</pre><button class="btn c" id="cpS">نسخ الأمر</button></div></div>`}
+function bindF(id,set){$(id).onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;set(+b.dataset.i);so=-1;strat()}}
+bindF('#fG',i=>fg=fg===i?-1:i);bindF('#fS',i=>fs=fs===i?-1:i);bindF('#fN',i=>fn=fn===i?-1:i);
+$('#sReset').onclick=()=>{fg=fs=fn=so=-1;strat()};
+$('#sgrid').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;so=so===i?-1:i;strat(true)};
+
+/* مخطط الحصة */
+const PH=[[0,'تهيئة',5,'جذب الانتباه وربط الدرس بخبرة سابقة',8],[1,'عرض',10,'تقديم المفهوم أو المهارة بوضوح',0],[2,'ممارسة موجهة',12,'تطبيق مشترك مع دعم وتلقين',3],[3,'ممارسة مستقلة',10,'أداء المتعلم وحده بمستويات متدرجة',12],[4,'تقويم وتعميم',8,'قياس تحقق الهدف ونقل المهارة للحياة',13]];
+let pv=store.get('plan',PH.map(p=>[p[4],p[2]]));
+const COLS=['var(--plum-2)','var(--coral)','var(--sun)','var(--sage)','var(--plum)'];
+function planner(){
+  $('#phases').innerHTML=PH.map((p,k)=>{const opts=STRAT.map((s,i)=>[s,i]).filter(([s])=>s[3].includes(p[0]));
+    return `<div class="ph"><b>${ar(k+1)}. ${p[1]}</b><select data-p="${k}" aria-label="استراتيجية ${p[1]}">${opts.map(([s,i])=>`<option value="${i}" ${i===pv[k][0]?'selected':''}>${s[0]}</option>`).join('')}</select><label class="tm"><input type="number" min="1" max="45" value="${pv[k][1]}" data-t="${k}" aria-label="زمن ${p[1]}"> د</label><span class="why">${p[3]}: ${STRAT[pv[k][0]][5][0]}</span></div>`}).join('');
+  planOut()}
+function planOut(){const S=$('#pS').value,T=$('#pT').value.trim()||'[الدرس]',G=$('#pG').value.trim()||'[الهدف]',D=$('#pD').value.trim()||'[وصف المتعلمين]';
+  const tot=pv.reduce((a,v)=>a+(+v[1]||0),0);$('#pTot').textContent=ar(tot);
+  $('#pLine').innerHTML=pv.map((v,k)=>`<i style="width:${(v[1]/tot*100)||0}%;background:${COLS[k]}" title="${PH[k][1]}"></i>`).join('');
+  const lines=PH.map((p,k)=>{const s=STRAT[pv[k][0]];return `${ar(k+1)}. ${p[1]} (${ar(pv[k][1])} دقائق) — ${s[0]}\n   ${s[5].slice(0,2).join('، ثم ')}.`});
+  const txt=`مخطط حصة: ${S} — ${T}\nالهدف: ${G}\nالمتعلمون: ${D}\nالزمن: ${ar(tot)} دقيقة\n\n${lines.join('\n')}`;
+  $('#pOut').textContent=txt;store.set('plan',pv);['pS','pT','pG','pD'].forEach(k=>store.set(k,$('#'+k).value));return txt}
+function planAI(){const S=$('#pS').value,T=$('#pT').value.trim(),G=$('#pG').value.trim(),D=$('#pD').value.trim();
+  return `أنت خبير في تعليم ذوي الإعاقة الفكرية. أعدّ مواد حصة كاملة في ${S}، درس «${T}»، لمتعلمين ${D}.\nالهدف الإجرائي: ${G}.\nالتزم بهذه المراحل والاستراتيجيات والأزمنة:\n`+PH.map((p,k)=>`- ${p[1]} (${pv[k][1]} دقائق): استراتيجية «${STRAT[pv[k][0]][0]}».`).join('\n')+`\nلكل مرحلة اكتب: ما يقوله المعلم ويفعله، وما يفعله المتعلم، والمواد والوسائل البصرية المطلوبة. اجعل الممارسة المستقلة بثلاثة مستويات (دعم كامل، دعم جزئي، استقلال)، واختم بقائمة رصد بثلاث درجات ونشاط منزلي قصير. استخدم لغة بسيطة وأمثلة من البيئة السعودية.`}
+$('#phases').addEventListener('change',e=>{const t=e.target;if(t.dataset.p!==undefined){pv[+t.dataset.p][0]=+t.value;planner()}});
+$('#phases').addEventListener('input',e=>{const t=e.target;if(t.dataset.t!==undefined){pv[+t.dataset.t][1]=Math.max(0,+t.value||0);planOut()}});
+['pS','pT','pG','pD'].forEach(k=>{const v=store.get(k,null);if(v!==null)$('#'+k).value=v;$('#'+k).addEventListener('input',planOut)});
+$('#pCopy').onclick=()=>copy(planOut());$('#pAI').onclick=()=>copy(planAI());
+
+/* المكتبة: بيانات */
+const CATS=['لغتي','الرياضيات','العلوم','الدراسات الإسلامية','المهارات الحياتية','المهارات الاجتماعية','السلوك','التقويم والتعزيز','مهام سريعة','الأسرة'];
+const LIB=[
+['مهام سريعة','تبسيط فقرة من الكتاب','بسّط هذه الفقرة بجمل قصيرة وكلمات مألوفة تناسب متعلمًا من ذوي الإعاقة الفكرية، دون حذف الفكرة الأساسية: [الفقرة].'],
+['مهام سريعة','تلخيص الدرس','حوّل هذا الدرس إلى خمس نقاط قصيرة جدًا، كل نقطة لا تزيد على ست كلمات: [الدرس].'],
+['مهام سريعة','تحويل هدف إلى نشاط','حوّل هذا الهدف: «[الهدف]» إلى نشاط واضح من ثلاث خطوات يناسب متعلمًا من ذوي الإعاقة الفكرية.'],
+['مهام سريعة','صور مناسبة للدرس','اقترح خمس صور بسيطة وواضحة لدرس «[الدرس]»، مع وصف قصير لكل صورة وخلفية بيضاء.'],
+['مهام سريعة','موقف حياتي للمهارة','اقترح موقفًا بسيطًا من الحياة اليومية يرتبط بمهارة «[المهارة]»، واكتبه في ثلاث جمل قصيرة.'],
+['مهام سريعة','سيناريو حوار قصير','اكتب حوارًا من أربع جمل بين زميلين حول «[الموقف]» بلغة بسيطة.'],
+['مهام سريعة','فكرة لعبة تعليمية','اقترح لعبة تعليمية بسيطة لتعليم «[المهارة]» بأدوات متوفرة في الفصل، مع خطوات اللعب.'],
+['لغتي','نص سهل القراءة','أعد صياغة هذا النص لمتعلم يقرأ جملًا من أربع كلمات، في خمس جمل فقط، مع اقتراح صورة لكل جملة: [النص].'],
+['لغتي','كلمات بصرية','اقترح ١٥ كلمة بصرية شائعة لمتعلم في بداية القراءة، مرتبة من الأسهل، مع جملة قصيرة ووصف صورة لكل كلمة.'],
+['لغتي','التركيب المقطعي','قسّم كلمات درس [العنوان] إلى مقاطع صوتية، واصنع تمرين تركيب يركّب فيه المتعلم الكلمة من مقاطعها، بثلاثة مستويات صعوبة.'],
+['لغتي','أسئلة فهم متدرجة','بعد هذا النص [النص] اكتب ثلاثة أسئلة فهم: سؤال اختيار بالصور، وسؤال إجابته كلمة، وسؤال «لماذا» بسيط.'],
+['لغتي','بطاقات صورة وكلمة','صمّم بطاقات مطابقة بين صورة وكلمة لست كلمات مألوفة تبدأ بحرف «[الحرف]».'],
+['الرياضيات','ورقة عمل بثلاث نسخ','صمّم ورقة عمل في [المهارة] بثلاث نسخ: الأولى بصور للعد واختيار من إجابتين، والثانية بصور وكتابة الرقم، والثالثة مواقف حياتية قصيرة.'],
+['الرياضيات','النقود بأربعة مستويات','أعد نشاطًا عن الريال بأربعة مستويات: التعرّف، ثم المطابقة، ثم الاختيار من ثلاثة، ثم موقف شراء من المقصف.'],
+['الرياضيات','متجر الفصل','صمّم نشاط «متجر الفصل»: ست بطاقات منتجات بأسعار من ١ إلى ١٠ ريالات، ومواقف شراء متدرجة من دفع المبلغ تمامًا إلى حساب الباقي.'],
+['الرياضيات','الوقت والساعة','اصنع جدولًا مصورًا لليوم المدرسي يربط كل نشاط بساعة كاملة أو نصف ساعة، مع أسئلة بسيطة مثل: متى نذهب إلى المقصف؟'],
+['الرياضيات','القسمة بالصور','أنشئ ثلاثة أنشطة متدرجة لتعليم مفهوم القسمة بصور واقعية، تبدأ بتوزيع أشياء محسوسة على طبقين.'],
+['الرياضيات','الكبير والصغير','أعطني ثلاثة أنشطة متدرجة لتعليم مفهوم الكبير والصغير بأشياء من الفصل والمنزل.'],
+['الرياضيات','مسائل لفظية مبسطة','حوّل هذه المسائل [المسائل] إلى مسائل من سطر واحد، بأسماء عربية وأشياء من الحياة اليومية، مع رسم مقترح لكل مسألة.'],
+['العلوم','تصنيف الحيوانات والنباتات','اقترح صورًا واقعية لحيوانات ونباتات مع نشاط تصنيف بسيط باختيار من صورتين.'],
+['العلوم','الطفو والغوص','أعد نشاطًا مصورًا بسيطًا لمتعلم من ذوي الإعاقة الفكرية عن الطفو والغوص بأشياء من البيئة المنزلية، مع تجربة في وعاء ماء.'],
+['الدراسات الإسلامية','قصة عن الصلاة','اكتب قصة قصيرة سهلة عن أهمية الصلاة بلغة مبسطة، مع صورة مقترحة لكل جملة.'],
+['الدراسات الإسلامية','خطوات الوضوء','اكتب ست جمل قصيرة تصف خطوات الوضوء بترتيبها، واقترح صورة بسيطة لكل خطوة.'],
+['المهارات الحياتية','تحليل مهمة','حلّل مهارة [غسل اليدين / ترتيب الحقيبة / تحضير شطيرة] إلى خطوات صغيرة متتابعة، كل خطوة لا تزيد على أربع كلمات، مع وصف صورة لكل خطوة.'],
+['المهارات الحياتية','السلامة','اكتب خمسة مواقف سلامة في المنزل والمدرسة، لكل موقف سؤال «ماذا أفعل؟» وثلاثة اختيارات مصورة واحد منها صحيح.'],
+['المهارات الحياتية','جدول بصري للحصة','صمّم جدولًا بصريًا لحصة [المادة] من خمس محطات، لكل محطة كلمة ورمز، تُنقل البطاقة إلى «انتهيت» بعد كل محطة.'],
+['المهارات الحياتية','التسوق','اقترح موقفًا في التسوق مع نشاط اختيار السلوك الصحيح من بين صورتين.'],
+['المهارات الحياتية','سلامة الغذاء','أنشئ ثلاثة أسئلة اختيار بين صورتين عن سلامة الغذاء: الصالح والتالف، وغسل الفاكهة، وحفظ الطعام.'],
+['المهارات الحياتية','النظافة الشخصية','صمّم نشاطًا مبسطًا عن النظافة الشخصية بجمل قصيرة وصور واقعية واضحة، من أربع خطوات، ثم سؤالين للاختيار بين صورتين.'],
+['المهارات الاجتماعية','قصة اجتماعية','اكتب قصة اجتماعية من ست صفحات عن [انتظار الدور / طلب المساعدة / الرحلة المدرسية]، بضمير المتكلم، وجملة إيجابية واحدة في كل صفحة، ووصف للصورة.'],
+['المهارات الاجتماعية','طلب المساعدة','اكتب قصة اجتماعية من أربع جمل عن طلب المساعدة من المعلم، تنتهي بجملة تعزيز إيجابية دون تخويف.'],
+['المهارات الاجتماعية','لعب أدوار','اقترح ثلاثة مواقف لعب أدوار قصيرة للتدريب على [التحية / الاعتذار / طلب اللعب مع زميل]، مع العبارات التي تقولها كل شخصية.'],
+['المهارات الاجتماعية','بطاقات المشاعر','صمّم ثماني بطاقات مشاعر (سعيد، حزين، غاضب، خائف…) لكل بطاقة موقف من المدرسة وسؤال: ماذا أفعل حين أشعر بهذا؟'],
+['السلوك','لوحة تعزيز','اقترح لوحة تعزيز رمزي لمتعلم يحتاج إلى البقاء في مقعده، بخمس نجوم وثلاثة معززات من اختياره، وعبارات ثناء محددة.'],
+['السلوك','قواعد الفصل المصورة','صُغ خمس قواعد للفصل بصيغة إيجابية (ماذا أفعل لا ماذا لا أفعل)، كل قاعدة في ثلاث كلمات مع وصف رمز مناسب.'],
+['السلوك','تهيئة للانتقال','اكتب عبارات تهيئة قصيرة واقترح مؤقتًا بصريًا لمساعدة متعلم يجد صعوبة في الانتقال من نشاط إلى آخر.'],
+['التقويم والتعزيز','قائمة رصد','صمّم قائمة رصد من خمسة بنود لقياس [الهدف] بثلاث درجات: دون مساعدة، بمساعدة جزئية، لم يتحقق، مع مكان للملاحظة.'],
+['التقويم والتعزيز','تقويم دون كتابة','اقترح ثلاث طرق يُظهر بها المتعلم فهمه لدرس [العنوان] دون كتابة: الإشارة، والترتيب، والمطابقة.'],
+['التقويم والتعزيز','خمسة أسئلة مصورة','اكتب خمسة أسئلة ختامية لدرس [العنوان]، كل سؤال باختيار بين صورتين، مرتبة من الأسهل، مع الإجابة الصحيحة.'],
+['التقويم والتعزيز','نموذج تقييم بسيط','أعد نموذج تقييم من ثلاثة أسئلة قصيرة لمهارة «[المهارة]»، مع خانتين: أتقن / يحتاج مساعدة.'],
+['التقويم والتعزيز','تعزيز المحاولة','اكتب عشر عبارات تعزيز قصيرة تشجّع على المحاولة حتى عند الخطأ، دون مقارنة بين المتعلمين.'],
+['الأسرة','رسالة لولي الأمر','اكتب رسالة قصيرة ودودة لولي الأمر عن مهارة [المهارة] التي يتعلمها ابنه أو ابنته هذا الأسبوع، مع نشاط منزلي بأدوات موجودة في المنزل.'],
+['الأسرة','تقرير تقدم إيجابي','صُغ ثلاث جمل تصف تقدم المتعلم في [المهارة] بلغة إيجابية واضحة، تبدأ بما أتقنه ثم ما نعمل عليه.']];
+
+/* الأرقام */
+$('#nums').innerHTML=[[STRAT.length,'استراتيجية بطريقتها ومثالها'],[LIB.length,'أمرًا جاهزًا'],[6,'احتياجات للتكييف'],[5,'مراحل لمخطط الحصة']].map(n=>`<div class="num"><b>${ar(n[0])}</b><span>${n[1]}</span></div>`).join('');
+
+/* منشئ الأمر */
+const BF=[['b1','الدور','text','أنت معلم تربية خاصة خبير في برامج الدمج الفكري'],['b2','وصف المتعلم (دون اسم أو تشخيص)','area','متعلم يقرأ كلمات قصيرة، ويجمع حتى عشرة بالمحسوسات، ويحب الصور والألوان'],['b3','المادة والدرس','text','الرياضيات: الجمع'],['b4','الهدف','text','أن يجمع عددين مجموعهما أقل من عشرة'],['b5','المستوى','sel',['بثلاثة مستويات: دعم كامل، دعم جزئي، استقلال','بمستوى دعم كامل','بمستوى دعم جزئي','بمستوى الاستقلال']],['b6','شكل المخرج','sel',['ورقة عمل من خمسة بنود','بطاقات مصورة للمطابقة','قصة اجتماعية من ست صفحات','لعبة تعليمية قصيرة','تحليل مهمة إلى خطوات مصورة','قائمة رصد للتقويم','رسالة لولي الأمر بنشاط منزلي']],['b7','الضوابط','area','خط كبير، تعليمات لا تزيد على ثلاث كلمات، صور واضحة دون مشتتات، أمثلة من البيئة السعودية، بند محلول نموذجًا في البداية']];
+$('#bf').innerHTML=BF.map((f,i)=>`<div class="field"><label for="${f[0]}">${ar(i+1)}. ${f[1]}</label>${f[2]==='sel'?`<select id="${f[0]}">${f[3].map(o=>`<option>${o}</option>`).join('')}</select>`:f[2]==='area'?`<textarea id="${f[0]}">${f[3]}</textarea>`:`<input type="text" id="${f[0]}" value="${f[3]}">`}</div>`).join('');
+BF.forEach(f=>{const el=$('#'+f[0]);const v=store.get(f[0],null);if(v!==null)el.value=v;el.addEventListener('input',()=>{store.set(f[0],el.value);buildP()})});
+function buildP(){const v=BF.map(f=>$('#'+f[0]).value.trim());
+  const t=`${v[0]||'[الدور]'}.\nلديّ ${v[1]||'[وصف المتعلم]'}.\nالدرس: ${v[2]||'[المادة والدرس]'}.\nالهدف: ${v[3]||'[الهدف]'}.\nصمّم ${v[5]} ${v[4]}.\nالضوابط: لغة عربية بسيطة، جمل قصيرة، ${v[6]||'[الضوابط]'}.\nأضف في النهاية طريقة بسيطة لقياس تحقق الهدف.`;
+  $('#bOut').textContent=t;const w=SENS.test(v[1]);$('#bWarn').hidden=!w;$('#bWarn').textContent='يُحذف التشخيص والبيانات الشخصية من الوصف، ويُكتب ما يحتاجه المتعلم ليتعلم.';return t}
+$('#bCopy').onclick=()=>copy(buildP());
+$('#bLab').onclick=()=>{$('#lIn').value=buildP();lab()};
+
+const EX=[['ورقة عمل','اعمل لي ورقة عمل عن الجمع','صمّم ورقة عمل لمتعلم يجمع حتى عشرة بالمحسوسات. الهدف: جمع عددين مجموعهما أقل من عشرة. خمسة بنود بصور فواكه للعد، خط كبير، تعليمات من ثلاث كلمات، وبند محلول في البداية.','المضاف: وصف المتعلم، والهدف الدقيق، وعدد البنود، والدعم البصري، والنموذج المحلول'],['نشاط','اعمل لي نشاطًا','أعد نشاطًا مبسطًا لمتعلم من ذوي الإعاقة الفكرية عن مفهوم القسمة، بأمثلة من الحياة اليومية، وتعليمات قصيرة، وأربعة أسئلة فقط، وصور واضحة دون مشتتات.','المضاف: الفئة، والمفهوم، والأمثلة الحياتية، وعدد الأسئلة، ونوع الصور'],['قصة اجتماعية','اكتب قصة عن الهدوء في الفصل','اكتب قصة اجتماعية من ست صفحات بضمير المتكلم لمتعلم في المرحلة المتوسطة عن رفع اليد قبل الكلام. جملة إيجابية واحدة في كل صفحة، مع ذكر فائدة ذلك للزملاء، ووصف للصورة.','المضاف: المهارة المحددة، والضمير، والطول، والصيغة الإيجابية، والسبب'],['تبسيط درس','بسّط هذا الدرس','بسّط درس [العنوان] لمتعلم يقرأ جملًا قصيرة: ثلاث أفكار رئيسة فقط، كل فكرة في جملتين، مع مثال من حياته وصورة مقترحة، ثم سؤالين بالاختيار.','المضاف: مستوى القراءة، وعدد الأفكار، والأمثلة الحياتية، وطريقة التحقق']];
+$('#ex').innerHTML=EX.map(e=>`<div class="card"><span class="tag c">${e[0]}</span><div class="flip"><div class="weak"><h4 style="color:#8E3418">أمر ضعيف</h4><p>${e[1]}</p></div><div class="strong"><h4 style="color:#2F5E45">أمر قوي</h4><p>${e[2]}</p></div></div><p class="muted">${e[3]}</p></div>`).join('');
+const FOLLOW=['اجعلها أبسط','اختصرها إلى النصف دون حذف الأمثلة','أضف وصف صورة لكل بند','غيّر الأمثلة إلى مواقف من المدرسة','اجعلها بثلاثة مستويات: دعم كامل، جزئي، استقلال','استخدم أسماء عربية ومواقف من المجتمع السعودي','راجع النص لغويًا واستبدل التعابير المترجمة بعربية سليمة','أضف بندًا محلولًا نموذجًا في البداية'];
+$('#follow').innerHTML=FOLLOW.map(f=>`<button>${f}</button>`).join('');
+$('#follow').onclick=e=>{const b=e.target.closest('button');if(b)copy(b.textContent)};
+
+/* مختبر الأمر */
+const CR=[['الفئة المستهدفة',/طالب|طلبة|متعلم|إعاقة|دمج|فكري/,'ذكر الفئة: «لمتعلم من ذوي الإعاقة الفكرية».'],['الهدف',/الهدف|أن ي|أن ت|لتعليم|مفهوم|مهارة/,'تحديد الهدف: «الهدف: أن يميّز المتعلم…».'],['مستوى الصعوبة',/مستو|دعم|متدرج|مبسط|مبسّط|بسيط|سهل/,'تحديد المستوى: «بمستوى دعم كامل» أو «بثلاثة مستويات».'],['العدد والطول',/[0-9٠-٩]|ثلاث|أربع|خمس|ست |ستة|سبع|ثمان|عشر|واحد|سطر/,'تحديد العدد: «خمسة بنود فقط».'],['شكل المخرج',/ورقة|بطاق|قصة|لعبة|نشاط|جدول|قائمة|أسئلة|سؤال|رسالة|حوار|خطة/,'تحديد الشكل: ورقة عمل، بطاقات، قصة، لعبة…'],['الدعم البصري',/صور|صورة|رمز|بصري|مصور|مصوّر|رسم/,'طلب صور أو رموز: «مع وصف صورة لكل بند».'],['أسلوب اللغة',/جمل|قصير|كلمات|لغة|خط كبير|مألوف/,'ضبط اللغة: «جمل قصيرة وكلمات مألوفة».'],['الربط بالحياة',/حيا|يومي|المقصف|المنزل|منزلي|السعودي|البيئة|البقالة|التسوق/,'الربط بالحياة: «بأمثلة من المقصف والمنزل».'],['القياس',/قياس|تقويم|تقييم|تحقق|رصد/,'إضافة: «واقترح طريقة بسيطة لقياس تحقق الهدف».']];
+function lab(){const t=$('#lIn').value;const ok=CR.map(c=>c[1].test(t));const n=ok.filter(Boolean).length;
+  const arc=$('#lArc');arc.style.strokeDashoffset=314-314*n/CR.length;arc.style.stroke=n>=7?'var(--sage)':n>=4?'var(--sun)':'var(--coral)';
+  $('#lNum').textContent=ar(n)+'/'+ar(CR.length);
+  $('#lVerdict').textContent=!t.trim()?'في انتظار الأمر':n>=8?'أمر ممتاز':n>=6?'أمر جيد':n>=3?'يحتاج تحديدًا أكثر':'أمر عام جدًا';
+  $('#lHint').textContent=!t.trim()?'يبدأ الفحص فور الكتابة.':n>=8?'جاهز للتجربة، مع مراجعة النتيجة قبل الاستخدام.':'العناصر الناقصة موضحة بالأسفل.';
+  $('#lChecks').innerHTML=CR.map((c,i)=>`<span class="${ok[i]?'ok':''}">${ok[i]?'✓':'○'} ${c[0]}</span>`).join('');
+  const miss=CR.filter((c,i)=>!ok[i]);
+  $('#lTips').innerHTML=`<span class="tag y">${miss.length?'لتحسين النتيجة':'لا ينقصه شيء'}</span>`+(miss.length?`<ul style="margin:0;padding-right:20px">${miss.map(c=>`<li>${c[2]}</li>`).join('')}</ul>`:'<p class="muted">يُحفظ في ملف الأوامر الناجحة.</p>');
+  const w=SENS.test(t);$('#lWarn').hidden=!w;$('#lWarn').textContent='تنبيه خصوصية: في الأمر تشخيص أو بيانات شخصية؛ يُكتفى بوصف الحاجة التعليمية.'}
+$('#lIn').addEventListener('input',lab);
+document.querySelector('#lab .chips').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;
+  $('#lIn').value=b.dataset.s==='weak'?'اعمل لي ورقة عمل عن الجمع':b.dataset.s==='strong'?EX[0][2]+' اربط الأمثلة بالمقصف والمنزل، واقترح طريقة بسيطة لقياس تحقق الهدف.':'';lab()};
+
+/* حقيبة الدرس */
+function kit(){const s=$('#kS').value,t=$('#kT').value.trim()||'[الدرس]',g=$('#kG').value.trim()||'[الهدف]',d=$('#kD').value.trim()||'[وصف المتعلم]';
+  const base=`أنت معلم تربية خاصة خبير في برامج الدمج الفكري. لديّ متعلم ${d}. المادة: ${s}، الدرس: «${t}»، والهدف: ${g}.`;
+  const P=[['١','تبسيط الدرس','قبل الحصة',`${base}\nبسّط فكرة الدرس في ثلاث أفكار فقط، كل فكرة في جملة لا تزيد على ست كلمات، مع مثال من الحياة اليومية وصورة مقترحة لكل فكرة.`],
+  ['٢','نشاط بثلاثة مستويات','أثناء الحصة',`${base}\nصمّم نشاطًا واحدًا بثلاثة مستويات للهدف نفسه: دعم كامل (صور واختيار من اثنين وبند محلول)، ودعم جزئي (صور مساندة وإجابة بكلمة أو رقم)، واستقلال (موقف حياتي قصير دون صور). خمسة بنود لكل مستوى.`],
+  ['٣','دعم بصري','أثناء الحصة',`${base}\nحلّل المهارة إلى خمس خطوات مصورة، لكل خطوة جملة لا تزيد على أربع كلمات ووصف صورة واضحة بخلفية بيضاء، ثم اقترح لعبة مطابقة قصيرة بالبطاقات نفسها.`],
+  ['٤','تقويم وتعزيز','نهاية الحصة',`${base}\nاكتب خمسة أسئلة ختامية، كل سؤال باختيار بين صورتين ومرتبة من الأسهل، ثم قائمة رصد بثلاث درجات (دون مساعدة، بمساعدة جزئية، لم يتحقق)، وخمس عبارات تعزيز قصيرة.`],
+  ['٥','رسالة للأسرة','بعد الحصة',`${base}\nاكتب رسالة قصيرة ودودة لولي الأمر عن مهارة هذا الأسبوع، مع نشاط منزلي واحد بأدوات موجودة في المنزل، وجملة تصف طريقة التشجيع.`]];
+  $('#pack').innerHTML=P.map((p,i)=>`<div class="pk"><div class="pk-h"><h3 style="font-size:21px">${p[0]}. ${p[1]}</h3><span class="tag ${['','c','s','y',''][i]}">${p[2]}</span></div><pre>${esc(p[3])}</pre><button class="btn g" data-k="${i}">نسخ</button></div>`).join('');
+  $('#pack').onclick=e=>{const b=e.target.closest('[data-k]');if(b)copy(P[+b.dataset.k][3])};
+  $('#kAll').onclick=()=>copy(P.map(p=>`${p[0]}. ${p[1]}\n${p[3]}`).join('\n\n———\n\n'));
+  ['kS','kT','kG','kD'].forEach(k=>store.set(k,$('#'+k).value))}
+['kS','kT','kG','kD'].forEach(k=>{const v=store.get(k,null);if(v!==null)$('#'+k).value=v;$('#'+k).addEventListener('input',kit)});
+
+/* المكتبة */
+let cat='الكل',fav=store.get('fav',[]);
+function lib(){const q=$('#q').value.trim();
+  const L=LIB.map((x,i)=>[...x,i]).filter(x=>(cat==='الكل'||(cat==='المفضّلة'?fav.includes(x[3]):x[0]===cat))&&(!q||(x[1]+x[2]+x[0]).includes(q)));
+  $('#cats').innerHTML=['الكل','المفضّلة',...CATS].map(c=>`<button class="chip ${c===cat?'on':''}" data-c="${c}">${c==='المفضّلة'?'★ '+c:c}</button>`).join('');
+  $('#lib').innerHTML=L.map(x=>`<div class="pc" id="p${x[3]}"><div class="pc-h"><div><span class="tag">${x[0]}</span><h3 style="font-size:20px;margin-top:4px">${x[1]}</h3></div><button class="star ${fav.includes(x[3])?'on':''}" data-f="${x[3]}" aria-label="مفضّلة">★</button></div><p>${x[2]}</p><div class="acts"><button class="btn g" data-i="${x[3]}">نسخ الأمر</button><button class="btn g" data-l="${x[3]}">إلى المختبر</button></div></div>`).join('')||'<p class="muted">لا توجد نتائج؛ يمكن تجربة كلمة أخرى.</p>';
+  $('#cnt').textContent=ar(L.length)+' أمرًا'}
+$('#cats').onclick=e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;lib()}};
+$('#q').oninput=lib;
+$('#lib').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i)copy(LIB[+b.dataset.i][2]);
+  if(b.dataset.f){const i=+b.dataset.f;fav=fav.includes(i)?fav.filter(x=>x!==i):[...fav,i];store.set('fav',fav);lib()}
+  if(b.dataset.l){$('#lIn').value=LIB[+b.dataset.l][2];lab();location.hash='lab'}};
+$('#rnd').onclick=()=>{cat='الكل';$('#q').value='';lib();const i=Math.floor(Math.random()*LIB.length);const el=$('#p'+i);el.scrollIntoView({block:'center',behavior:'smooth'});el.style.boxShadow='0 0 0 3px var(--coral)';setTimeout(()=>el.style.boxShadow='',1600)};
+
+/* التكييفات */
+const NEEDS=[['تشتت الانتباه','فقدان التركيز بعد دقائق',['تقسيم المهمة إلى أجزاء من ٣ إلى ٥ دقائق','بند واحد في كل صفحة','مؤقت بصري وفواصل حركية قصيرة','ألوان تميّز التعليمات عن الإجابة','تعزيز فوري بعد كل جزء'],'حوّل هذا النشاط [النشاط] إلى أربع مهام قصيرة، لا تتجاوز كل مهمة ثلاث دقائق، بينها نشاط حركي بسيط، مع بند واحد في كل صفحة.'],
+['صعوبة القراءة','قراءة كلمات قليلة',['صور ورموز مع كلمة مفتاحية','جمل لا تزيد على أربع كلمات','خط كبير ومسافات واسعة','قراءة صوتية للتعليمات','إجابة بالإشارة أو الاختيار'],'أعد كتابة هذا الدرس [النص] لمتعلم يقرأ كلمات قليلة: كلمة مفتاحية واحدة مع صورة لكل فكرة، وجمل لا تزيد على أربع كلمات، وأسئلة بالاختيار من صور.'],
+['ضعف الذاكرة','نسيان الخطوات سريعًا',['خطوات مرقمة ومصورة أمام المتعلم دائمًا','المفهوم في مواقف متنوعة','ربط المعلومة بأنشودة أو حركة','مراجعة قصيرة في بداية كل حصة','بطاقة تذكير للمنزل'],'اصنع بطاقة تذكير مصورة لمهارة [المهارة] بخطوات مرقمة، وخمسة مواقف تدريب متنوعة على المهارة نفسها، ومراجعة من ثلاثة أسئلة لبداية الحصة القادمة.'],
+['صعوبة التعبير اللفظي','فهم أكثر من القدرة على القول',['بطاقات اختيار مصورة للإجابة','جمل ناقصة تُكمل بكلمة','لوحة تواصل بصور الدرس','قبول الإشارة والترتيب إجابة','نماذج جمل للتكرار'],'صمّم لوحة تواصل لدرس [العنوان] من ١٢ صورة مع كلماتها، وخمس جمل ناقصة يكملها المتعلم باختيار صورة.'],
+['بطء المعالجة','حاجة إلى وقت أطول للإجابة',['بنود أقل بالعمق نفسه','وقت انتظار بعد السؤال','تعليمة واحدة في كل مرة','نموذج محلول قبل كل نوع جديد','الاختيار بدل الكتابة'],'خفّف ورقة العمل هذه [البنود] إلى خمسة بنود تقيس الهدف نفسه، وضع نموذجًا محلولًا قبل كل نوع، وتعليمة واحدة في كل بند.'],
+['قلق من الجديد','توتر من المواقف غير المألوفة',['قصة اجتماعية قبل الموقف','جدول بصري لما سيحدث','تهيئة مسبقة بصور المكان','خيار آمن يُلجأ إليه','عبارات طمأنة ثابتة'],'اكتب قصة اجتماعية من ست صفحات تهيئ المتعلم لـ[الموقف الجديد]، تشرح ما سيحدث بالترتيب، وما يفعله إذا شعر بالقلق.']];
+let nd=0;
+function needs(scroll){$('#needs').innerHTML=NEEDS.map((n,i)=>`<button class="need ${i===nd?'on':''}" data-n="${i}" aria-expanded="${i===nd}"><h4>${n[0]} <span style="float:left;color:var(--coral)">${i===nd?'▴':'▾'}</span></h4><span class="muted">${n[1]}</span></button>`+(i===nd?`<div class="adapt" id="aOut" style="grid-column:1/-1"><div class="card"><span class="tag s">استراتيجيات تكييف</span><h3>${n[0]}</h3><ul>${n[2].map(x=>`<li>${x}</li>`).join('')}</ul><a class="btn g" href="#strat" data-need="${i}" style="text-decoration:none">استراتيجيات تدريس مناسبة</a></div><div class="out"><h3>أمر جاهز</h3><pre>${n[3]}</pre><button class="btn c" id="cpN">نسخ الأمر</button></div></div>`:'')).join('');
+  if(nd>=0){$('#cpN').onclick=()=>copy(NEEDS[nd][3]);if(scroll)document.querySelector(`[data-n="${nd}"]`).scrollIntoView({block:'start',behavior:'smooth'})}}
+$('#needs').onclick=e=>{const a=e.target.closest('[data-need]');if(a){fn=+a.dataset.need;fg=fs=so=-1;strat();return}const b=e.target.closest('[data-n]');if(b){const i=+b.dataset.n;nd=nd===i?-1:i;needs(true)}};
+
+/* بوصلة الأدوات */
+const WANT=[['نص مبسّط أو ورقة عمل','أداة محادثة','ChatGPT أو Gemini أو Copilot أو Claude','البدء بمنشئ الأمر، وطلب ثلاثة مستويات من البداية.','build'],['بطاقات وصور وجداول بصرية','أداة محادثة ثم أداة تصميم','ChatGPT لوصف الصور ثم Canva لتصميمها','طلب «وصف صورة لكل بند» ثم تصميم البطاقات في Canva.','library'],['لعبة تفاعلية','أداة ألعاب','Wordwall','تحويل مفردات الدرس إلى مطابقة أو عجلة أسئلة أو ترتيب.','strat'],['قصة اجتماعية','أداة محادثة','ChatGPT أو Claude','قصة من ست صفحات بضمير المتكلم وجملة إيجابية في كل صفحة.','adapt'],['عرض درس مصوّر','أداة عروض','Gamma أو Canva','لصق النص المبسّط وطلب شريحة لكل فكرة مع صورة.','kit'],['خطة حصة كاملة','أداة محادثة','ChatGPT أو Claude','بناء المخطط في مخطط الحصة ثم نسخ أمر إعداد المواد.','planner'],['تقويم وقائمة رصد','أداة محادثة','ChatGPT أو Copilot','قائمة رصد بثلاث درجات وأسئلة باختيار بين صورتين.','kit'],['نشر المورد للمتعلمين','منصة النشر','منصة مدرستي','النشر بعد المرور ببوابة المراجعة.','safe']];
+let wi=0;
+function wcard(w){return `<span class="tag y" style="width:fit-content">${w[1]}</span><h3 style="font-size:26px">${w[0]}</h3><p><b>الأداة:</b> <span>${w[2].replace(/([A-Za-z][A-Za-z ]*[A-Za-z])/g,'<span class="en">$1</span>')}</span></p><p><b>الخطوة الأولى:</b> ${w[3]}</p><a class="btn c" href="#${w[4]}" style="text-decoration:none">الانتقال إلى الأداة المساعدة</a>`}
+function want(scroll){$('#want').innerHTML=WANT.map((w,i)=>`<button class="${i===wi?'on':''}" data-w="${i}" aria-expanded="${i===wi}">${w[0]} <span style="float:left">${i===wi?'▴':'▾'}</span></button>`+(i===wi?`<div class="out" style="grid-column:1/-1;animation:in .3s ease">${wcard(w)}</div>`:'')).join('');
+  if(scroll&&wi>=0)document.querySelector(`[data-w="${wi}"]`).scrollIntoView({block:'start',behavior:'smooth'})}
+$('#want').onclick=e=>{const b=e.target.closest('[data-w]');if(b){const i=+b.dataset.w;wi=wi===i?-1:i;want(true)}};
+const TOOLS=[['محادثة','ChatGPT','نصوص، أوراق عمل، قصص اجتماعية، تحليل مهام'],['محادثة','Gemini','تبسيط نصوص، أسئلة متدرجة، أفكار أنشطة'],['محادثة','Copilot','أنشطة وقوائم رصد ورسائل'],['محادثة','Claude','تكييف نصوص طويلة وخطط حصص وقصص اجتماعية'],['تصميم','Canva','بطاقات مصورة وجداول بصرية وأوراق عمل جذابة'],['ألعاب','Wordwall','مطابقة، عجلة أسئلة، ترتيب، صح وخطأ'],['عروض','Gamma','عرض درس مصوّر سريع من نص'],['نشر','منصة مدرستي','نشر المورد ومتابعة الإنجاز']];
+$('#toolGrid').innerHTML=TOOLS.map(t=>`<div class="card"><span class="tag">${t[0]}</span><h3>${/[a-z]/i.test(t[1])?`<span class="en">${t[1]}</span>`:t[1]}</h3><p class="muted">${t[2]}</p></div>`).join('');
+
+/* بوابة المراجعة */
+const GATE=[['مراجعة',['المعلومات صحيحة ومطابقة للكتاب المدرسي','لا يتضمن الأمر ولا النتيجة بيانات شخصية']],['تعديل',['حذف أي عبارة تقلل من شأن المتعلم أو تركز على العجز','مطابقة المستوى مع قدرات المتعلم']],['تبسيط',['الجمل قصيرة والكلمات مألوفة','الصور واضحة وغير مزدحمة وخلفيتها بسيطة']],['ثم الاستخدام',['الهدف التعليمي لم يتغير','الأداة مسموح بها وفق تعليمات جهة العمل، والقرار المهني هو الأساس']]];
+let gs=store.get('gate',[]);
+$('#gate').innerHTML=GATE.map((g,gi)=>`<fieldset><legend>${ar(gi+1)}. ${g[0]}</legend>${g[1].map((x,xi)=>{const id=gi+'-'+xi;return `<label class="chk"><input type="checkbox" data-g="${id}" ${gs.includes(id)?'checked':''}><span>${x}</span></label>`}).join('')}</fieldset>`).join('');
+const TOTAL=GATE.reduce((a,g)=>a+g[1].length,0);
+function gate(){const n=gs.length,open=n===TOTAL;$('#door').classList.toggle('open',open);$('#leaf').style.transform=open?'perspective(200px) rotateY(-70deg)':'none';
+  $('#dT').textContent=open?'البوابة مفتوحة':'البوابة مغلقة';$('#dP').textContent=open?'المورد جاهز للاستخدام مع المتعلم.':`المتبقي ${ar(TOTAL-n)} من ${ar(TOTAL)} بنود.`}
+$('#gate').onchange=e=>{const id=e.target.dataset.g;if(!id)return;gs=e.target.checked?[...gs,id]:gs.filter(x=>x!==id);store.set('gate',gs);gate();if(gs.length===TOTAL)toast('المورد جاهز للمتعلم')};
+$('#gReset').onclick=()=>{gs=[];store.set('gate',gs);document.querySelectorAll('#gate input').forEach(i=>i.checked=false);gate()};
+function safe(){const t=$('#sIn').value;const bad=SENS.test(t)||/[0-9٠-٩]{1,2}\s*سن|عمره|عمرها|اسمه|اسمها/.test(t);
+  $('#sOut').innerHTML=!t.trim()?'في انتظار وصف المتعلم.':bad?'<span class="warn" style="display:inline-block">وصف غير آمن: فيه تشخيص أو عمر أو اسم أو بيانات شخصية. يُكتفى بوصف طريقة التعلم والاحتياج.</span>':'<span class="tag s">وصف آمن ✓</span> يصف ما يحتاجه المتعلم ليتعلم، لا من يكون.'}
+$('#sIn').addEventListener('input',safe);
+const RULES=[['لا أسماء ولا صور','عدم إدخال اسم المتعلم أو صورته أو رقم هويته أو تقريره الطبي أو بيانات أسرته.'],['القرار للمعلم','مراجعة كل مخرج وتعديله قبل وصوله إلى المتعلم.'],['التحقق من الدقة','مراجعة المعلومات والأرقام من الكتاب المدرسي، واللغة قبل الاستخدام.'],['قيمنا أولًا','أمثلة وصور ومواقف تناسب قيمنا وثقافة المتعلم وبيئته.'],['الخطة الفردية هي المرجع','الانطلاق من هدف في الخطة، والأداة وسيلة لتحقيقه.'],['صور بلا وجوه','عدم إظهار وجوه المتعلمين عند توثيق التطبيق في الفصل.'],['الالتزام بالأنظمة','حماية البيانات الشخصية وتعليمات الوزارة وجهة العمل في الأدوات المسموح بها.']];
+$('#rules').innerHTML=RULES.map((r,i)=>`<div class="card"><span class="tag c">القاعدة ${ar(i+1)}</span><h3 style="font-size:20px">${r[0]}</h3><p class="muted">${r[1]}</p></div>`).join('');
+
+/* العيادة */
+const FIX=[['النتيجة أصعب من مستوى المتعلم','وصف المستوى بدقة أكبر، ثم كتابة: «هذه صعبة على المتعلم، أعدها بكلمات أقل وأمثلة محسوسة».'],['الإجابة طويلة جدًا','كتابة: «اختصرها إلى النصف وأبقِ الأمثلة»، أو تحديد العدد من البداية: «خمسة بنود فقط».'],['الأمثلة من بيئة غير بيئتنا','إضافة: «استخدم أسماء عربية وأماكن ومواقف من المجتمع السعودي».'],['أخطاء لغوية أو تعابير غريبة','طلب: «راجع النص لغويًا واستبدل التعابير المترجمة بعربية سليمة بسيطة»، ثم المراجعة الذاتية.'],['معلومة غير صحيحة','عدم اعتماد أي معلومة أو رقم دون التحقق من الكتاب المدرسي؛ الأداة قد تخطئ بثقة.'],['الأداة لم تفهم المطلوب','إعطاء مثال: «أريد شيئًا مثل هذا: [مثال]»؛ المثال يوضح أكثر من الوصف.'],['الحاجة إلى صور لا نصوص','طلب «وصف صورة لكل بند»، ثم تصميم الصور في أداة التصميم أو اختيارها من مكتبتها.'],['النتيجة لا تناسب كل الفصل','طلب: «اجعلها بثلاثة مستويات: دعم كامل، دعم جزئي، استقلال».'],['النشاط لا يناسب الاستراتيجية المختارة','ذكر الاستراتيجية بالاسم وخطواتها في الأمر، أو نسخ الأمر الجاهز من بنك الاستراتيجيات.']];
+$('#fixes').innerHTML=FIX.map((f,i)=>`<details ${i===0?'open':''}><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
+
+/* أنمو */
+const WEEKS=[['الأسبوع الأول','التبسيط','اختيار فقرة من درس الأسبوع، وطلب تبسيطها، ثم تعديل النتيجة.'],['الأسبوع الثاني','الصور والاستراتيجية','إعداد خطوات مصورة بتحليل المهمة لمهارة واحدة، وفحص وضوح الصور.'],['الأسبوع الثالث','التدرّج','تحويل نشاط مستخدم إلى ثلاثة مستويات بالهدف نفسه.'],['الأسبوع الرابع','حصة كاملة','بناء حصة في مخطط الحصة، ثم تقويم قصير والمقارنة.']];
+const CH=[['الأمر الأول','كتابة أمر كامل في المنشئ وفحصه في المختبر.'],['استراتيجية جديدة','اختيار استراتيجية لم تُجرَّب من قبل وتطبيقها في حصة.'],['حقيبة درس','تجهيز حقيبة درس للأسبوع القادم وتجربة أوامرها الخمسة.'],['لعبة في عشر دقائق','تحويل مفردات درس إلى لعبة مطابقة تفاعلية.'],['تكييف لاحتياج','اختيار احتياج من بنك التكييفات وتطبيقه على ورقة عمل.'],['رسالة للأسرة','إرسال نشاط منزلي يدعم مهارة الأسبوع لولي الأمر.']];
+let gd=store.get('grow',{w:[],c:[]});
+function grow(){$('#weeks').innerHTML=WEEKS.map((w,i)=>`<label class="wk ${gd.w.includes(i)?'done':''}" style="cursor:pointer"><span class="w">${w[0]}</span><h3 style="font-size:21px">${w[1]}</h3><p class="muted">${w[2]}</p><span class="chk"><input type="checkbox" data-w="${i}" ${gd.w.includes(i)?'checked':''}><span>تم الإنجاز</span></span></label>`).join('');
+  $('#chs').innerHTML=CH.map((c,i)=>`<label class="card" style="cursor:pointer;${gd.c.includes(i)?'background:var(--sage-l);border-color:var(--sage)':''}"><span class="tag y">تحدٍّ ${ar(i+1)}</span><h3 style="font-size:20px">${c[0]}</h3><p class="muted">${c[1]}</p><span class="chk"><input type="checkbox" data-c="${i}" ${gd.c.includes(i)?'checked':''}><span>تم الإنجاز</span></span></label>`).join('');
+  const n=gd.w.length+gd.c.length,T=WEEKS.length+CH.length;$('#gC').textContent=ar(n)+' / '+ar(T);$('#gB').style.width=(n/T*100)+'%'}
+$('#grow').addEventListener('change',e=>{const t=e.target;if(t.dataset.w!==undefined||t.dataset.c!==undefined){const k=t.dataset.w!==undefined?'w':'c',i=+(t.dataset.w??t.dataset.c);gd[k]=t.checked?[...gd[k],i]:gd[k].filter(x=>x!==i);store.set('grow',gd);grow()}});
+const MET=['مشاركة المتعلمين في النشاط','فهم المتعلمين للمفهوم','وقت إعداد المورد (كلما قلّ كان أفضل)','وضوح المورد وملاءمته للمستوى','استقلال المتعلم في الأداء'];
+let mv=store.get('met',MET.map(()=>[2,2]));
+function meters(){$('#meters').innerHTML=`<div class="meter muted" style="font-weight:700"><span class="lb">المؤشر</span><span>قبل</span><span>بعد</span><span>الفرق</span></div>`+MET.map((m,i)=>{const d=mv[i][1]-mv[i][0];return `<div class="meter"><span class="lb">${m}</span><label><input type="range" min="1" max="5" value="${mv[i][0]}" data-m="${i}" data-p="0" aria-label="${m} قبل"> ${ar(mv[i][0])}</label><label><input type="range" min="1" max="5" value="${mv[i][1]}" data-m="${i}" data-p="1" aria-label="${m} بعد"> ${ar(mv[i][1])}</label><span class="delta ${d>0?'up':d<0?'down':'flat'}">${d>0?'+':d<0?'−':''}${ar(Math.abs(d))}</span></div>`}).join('');
+  const avg=mv.reduce((a,v)=>a+(v[1]-v[0]),0)/mv.length;
+  $('#mSum').textContent=avg>0?`متوسط التحسن: +${ar(avg.toFixed(1))} لكل مؤشر؛ الاستمرار وتكرار ما نجح.`:avg<0?`متوسط التغير: −${ar(Math.abs(avg).toFixed(1))}؛ يُنصح بمراجعة طريقة الاستخدام.`:'لا فرق ظاهر حتى الآن؛ تجربة أداة أو استراتيجية مختلفة.'}
+$('#meters').addEventListener('input',e=>{const t=e.target;if(t.dataset.m===undefined)return;mv[+t.dataset.m][+t.dataset.p]=+t.value;store.set('met',mv);meters()});
+$('#refl').innerHTML=['هل حقق المورد الهدف التعليمي فعلًا؟','هل ناسبت الاستراتيجية المختارة طبيعة الهدف والمتعلم؟','ما الذي وفّر الوقت، وما الذي استهلكه؟','أي المتعلمين استفاد أكثر، ولماذا؟','ما الأمر الذي يستحق الحفظ والتكرار؟','ما التعديل المطلوب في المرة القادمة؟'].map(x=>`<li>${x}</li>`).join('');
+
+/* القاموس */
+const TERMS=[['الأمر (البرومبت)','الطلب المكتوب الموجّه للأداة لتنتج المحتوى؛ كلما كان أوضح جاءت النتيجة أدق.'],['النموذج اللغوي','البرنامج الذي يقف خلف أدوات المحادثة؛ تعلّم من نصوص كثيرة ويولّد نصًا جديدًا.'],['الهلوسة','كتابة الأداة معلومة خاطئة بثقة كأنها صحيحة؛ لذلك يلزم التحقق دائمًا.'],['المراجعة البشرية','تدقيق المعلم لما أنتجته الأداة قبل تقديمه للمتعلم.'],['التعليم المتمايز','تقديم الهدف نفسه بطرق ومستويات مختلفة لتناسب كل متعلم.'],['التصميم الشامل للتعلم','تخطيط الدرس من البداية بطرق متعددة للتمثيل والمشاركة والتعبير.'],['تحليل المهمة','تقسيم المهارة إلى خطوات صغيرة متتابعة تُعلَّم خطوة خطوة.'],['التسلسل العكسي','تعليم الخطوة الأخيرة من المهارة أولًا ثم التراجع خطوة خطوة، ليختم المتعلم بالإنجاز.'],['التلقين','مساعدة إضافية (جسدية، نموذجية، إيمائية، لفظية، بصرية) تُقدَّم لضمان الاستجابة الصحيحة.'],['سحب التلقين','تقليل المساعدة تدريجيًا حتى يؤدي المتعلم المهارة مستقلًا.'],['التأخير الزمني','الانتظار ثوانيَ محددة بين التعليمة والتلقين لإتاحة الاستجابة المستقلة.'],['التعلم الخالي من الأخطاء','ترتيب الموقف والدعم بحيث ينجح المتعلم منذ البداية دون تكرار الخطأ.'],['من المحسوس إلى المجرد','الانتقال من الأشياء الحقيقية إلى الصور ثم إلى الرموز والأرقام.'],['القصة الاجتماعية','قصة قصيرة تشرح موقفًا وما يُتوقع فعله فيه.'],['التعميم','قدرة المتعلم على أداء المهارة في أماكن ومع أشخاص ومواد مختلفة.'],['التعزيز','ما يأتي بعد السلوك المرغوب فيزيد احتمال تكراره، كالثناء أو الرمز.']];
+$('#tg').innerHTML=TERMS.map(t=>`<button class="term" aria-label="${t[0]}"><div class="in"><div class="f"><span class="tag">مصطلح</span><h4>${t[0]}</h4></div><div class="b">${t[1]}</div></div></button>`).join('');
+$('#tg').onclick=e=>{const b=e.target.closest('.term');if(b)b.classList.toggle('on')};
+
+showTip();showDemo();strat();planner();buildP();lab();kit();lib();needs();want();gate();safe();grow();meters();route();
+}
+</script>
+
+</body>
+</html>
